@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAO // UNITS 01–07 // COMPLETE REGISTER &amp; INSTRUCTION SHEET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Roboto+Flex:opsz,wght@8..144,300..700&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #E5E6E8;
+    --surface: #ECECED;
+    --surface-deep: #DADCDF;
+    --dark-panel: #141517;
+    --ink: #17181B;
+    --ink-soft: #43464D;
+    --ink-mute: #6E727A;
+    --hairline: rgba(20, 21, 23, 0.13);
+    --hairline-strong: rgba(20, 21, 23, 0.30);
+    --led-red: #B84239;
+    --led-glow: rgba(184, 66, 57, 0.28);
+    --accent-rust: #8D432E;
+    --accent-slate: #2B5968;
+    --accent-sage: #45614A;
+    --tint-slate: rgba(43, 89, 104, 0.065);
+    --tint-rust: rgba(141, 67, 46, 0.065);
+    --font-info: 'Roboto Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-sans: 'Space Grotesk', 'Roboto Flex', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-info);
+    font-size: 16px;
+    line-height: 1.66;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  /* ── TOP MINIMAL FLOATING NAV (NO BOX CLUTTER) ── */
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(229, 230, 232, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--hairline);
+    padding: 10px 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .brand-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--led-red);
+    box-shadow: 0 0 8px var(--led-glow);
+  }
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .nav-links a, .nav-links button {
+    appearance: none;
+    background: none;
+    border: none;
+    padding: 2px 0;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    cursor: pointer;
+    border-bottom: 1px solid transparent;
+    transition: color 140ms ease, border-color 140ms ease;
+  }
+
+  .nav-links a:hover, .nav-links button:hover {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  .nav-links button.active {
+    color: var(--led-red);
+    border-bottom-color: var(--led-red);
+    font-weight: 600;
+  }
+
+  /* ── NEO-BRUTALIST ANIMATED GRID + DRIFTING 3D MESH STAGE ── */
+  .bg-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .bg-grid {
+    position: absolute;
+    inset: -180px;
+    background-image:
+      linear-gradient(to right, rgba(20, 21, 23, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 21, 23, 0.055) 1px, transparent 1px),
+      linear-gradient(to right, rgba(20, 21, 23, 0.095) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 21, 23, 0.095) 1px, transparent 1px);
+    background-size: 36px 36px, 36px 36px, 180px 180px, 180px 180px;
+    filter: blur(0.4px);
+    opacity: 0.65;
+    animation: gridDrift 42s linear infinite;
+    will-change: transform;
+  }
+
+  .bg-neo-sweep {
+    position: absolute;
+    inset: -20%;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent 0px,
+      transparent 118px,
+      rgba(20, 21, 23, 0.025) 118px,
+      rgba(20, 21, 23, 0.025) 120px
+    );
+    opacity: 0.7;
+    animation: sweepDrift 60s linear infinite;
+    will-change: transform;
+  }
+
+  #bg-meshes {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    filter: blur(1.35px);
+    opacity: 0.34;
+  }
+
+  @keyframes gridDrift {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(180px, 180px, 0); }
+  }
+
+  @keyframes sweepDrift {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-169.7px, 169.7px, 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bg-grid, .bg-neo-sweep { animation: none; }
+  }
+
+  /* ── MAIN CONTAINER (WIDE READABLE ONE-SHEET) ── */
+  .sheet {
+    position: relative;
+    z-index: 1;
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 36px 32px 64px;
+  }
+
+  /* ── ANALOG HERO (MATCHES SCREENSHOT 2 + SCREENSHOT 1) ── */
+  .hero {
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--hairline-strong);
+    margin-bottom: 36px;
+  }
+
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 20px;
+  }
+
+  .outline-mark {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: clamp(46px, 7vw, 92px);
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 1.4px var(--ink);
+    user-select: none;
+    margin: 0;
+  }
+
+  .hero-sub-block {
+    flex: 1 1 420px;
+    max-width: 680px;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+
+  .hero-headline {
+    font-weight: 300;
+    font-size: clamp(20px, 2.4vw, 30px);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin: 0 0 10px;
+    text-transform: uppercase;
+  }
+
+  .hero-lead {
+    margin: 0;
+    font-family: var(--font-info);
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 74ch;
+  }
+  .hero-lead b, .hero-lead strong {
+    color: var(--accent-slate);
+    font-weight: 600;
+  }
+
+  /* Analog spec index strip (Screenshot 2: dark strip with 7-seg red numbers & white hairlines) */
+  .analog-strip {
+    background: var(--dark-panel);
+    color: #F2F2F2;
+    padding: 18px 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px 28px;
+    margin-top: 22px;
+  }
+
+  .analog-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+    text-decoration: none;
+    color: #F2F2F2;
+    font-size: 12px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    font-weight: 300;
+    transition: border-color 140ms ease, color 140ms ease;
+  }
+
+  .analog-item:hover {
+    border-bottom-color: var(--led-red);
+    color: #FFFFFF;
+  }
+
+  /* ── MOLDED TACTILE TILES (SCREENSHOT 1: 5 CORE DISTINCTIONS) ── */
+  .molded-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+
+  .molded-tile {
+    position: relative;
+    background: var(--surface);
+    padding: 20px 18px 18px;
+    border-radius: 6px;
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 255, 255, 0.9),
+      inset -1px -1px 0 rgba(0, 0, 0, 0.08),
+      0 2px 6px rgba(0, 0, 0, 0.06);
+    transition: transform 150ms ease, box-shadow 150ms ease;
+    cursor: pointer;
+  }
+
+  .molded-tile:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 255, 255, 0.95),
+      inset -1px -1px 0 rgba(0, 0, 0, 0.1),
+      0 6px 14px rgba(0, 0, 0, 0.08);
+  }
+
+  .tile-num {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tile-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-rust);
+    margin-bottom: 6px;
+  }
+  .molded-tile:nth-child(2) .tile-kicker { color: var(--accent-slate); }
+  .molded-tile:nth-child(3) .tile-kicker { color: var(--led-red); }
+  .molded-tile:nth-child(4) .tile-kicker { color: var(--accent-sage); }
+  .molded-tile:nth-child(5) .tile-kicker { color: var(--accent-slate); }
+
+  .tile-title {
+    font-family: var(--font-info);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+
+  .tile-body {
+    font-family: var(--font-info);
+    font-size: 14px;
+    line-height: 1.58;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* ── SECTIONS (CLEAN, UNSEGMENTED, MINIMAL HORIZONTAL LINES) ── */
+  .section {
+    margin-bottom: 48px;
+  }
+
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--ink);
+    margin-bottom: 20px;
+  }
+
+  .sec-head-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .led-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--dark-panel);
+    padding: 4px 8px;
+    border-radius: 3px;
+  }
+
+  .sec-title {
+    font-family: var(--font-sans);
+    font-weight: 300;
+    font-size: clamp(20px, 2.2vw, 26px);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .sec-meta {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  /* ── SPACIOUS UNBOXED COLUMNS ── */
+  .cols-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .block-label {
+    font-family: var(--font-info);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin: 0 0 12px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--hairline-strong);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .block-label span {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 11px;
+    color: var(--accent-sage);
+  }
+
+  /* ── UNSEGMENTED READABLE TABLES (HORIZONTAL HAIRLINES ONLY) ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 26px;
+    font-family: var(--font-info);
+    font-size: 15px;
+    line-height: 1.56;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th {
+    text-align: left;
+    font-family: var(--font-info);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    padding: 8px 14px 9px 0;
+    border-bottom: 1px solid var(--hairline-strong);
+  }
+
+  td {
+    padding: 9px 14px 9px 0;
+    border-bottom: 1px solid var(--hairline);
+    vertical-align: top;
+    color: var(--ink-soft);
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  td strong, td b {
+    color: var(--accent-rust);
+    font-weight: 600;
+  }
+
+  /* ── UNSEGMENTED INLINE CODE & CLEAN FORMULA LINES ── */
+  code {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent-slate);
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+
+  .formula-line {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--ink);
+    background: var(--tint-slate);
+    border-left: 3px solid var(--accent-slate);
+    padding: 8px 14px;
+    margin: 12px 0 20px;
+  }
+
+  .clean-list {
+    margin: 8px 0 20px;
+    padding-left: 20px;
+    font-family: var(--font-info);
+    color: var(--ink-soft);
+    font-size: 15.5px;
+    line-height: 1.66;
+  }
+
+  .clean-list li {
+    margin-bottom: 7px;
+  }
+
+  .clean-list li b, .clean-list li strong {
+    color: var(--accent-rust);
+    font-weight: 600;
+  }
+
+  .subhead-rule {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-rust);
+    padding: 12px 0 6px;
+  }
+
+  .quiet-note {
+    font-family: var(--font-info);
+    font-size: 14.5px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+    background: var(--tint-rust);
+    border-left: 3px solid var(--accent-rust);
+    padding: 8px 14px;
+    margin: 8px 0 20px;
+  }
+
+  .quiet-note strong, .quiet-note b {
+    color: var(--accent-rust);
+    font-weight: 600;
+  }
+
+  /* ── TACTILE HARDWARE SIMULATORS (CLEAN MOLDED CHASSIS + OLED READOUT) ── */
+  .hw-unit {
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin-top: 12px;
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 255, 255, 0.9),
+      inset -1px -1px 0 rgba(0, 0, 0, 0.08),
+      0 2px 6px rgba(0, 0, 0, 0.05);
+  }
+
+  .hw-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+
+  .hw-btn {
+    appearance: none;
+    background: var(--bg);
+    border: 1px solid rgba(20, 21, 23, 0.16);
+    border-radius: 3px;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 4px 8px;
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  .hw-btn:hover {
+    border-color: var(--ink);
+  }
+
+  .hw-btn.active {
+    background: var(--dark-panel);
+    border-color: var(--dark-panel);
+    color: #FFFFFF;
+  }
+
+  .hw-btn.accent-on {
+    background: var(--led-red);
+    border-color: var(--led-red);
+    color: #FFFFFF;
+  }
+
+  .oled-screen {
+    background: var(--dark-panel);
+    color: #F2F2F2;
+    border-radius: 4px;
+    padding: 12px 14px;
+    font-family: var(--font-mono);
+  }
+
+  .bit-strip {
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    gap: 4px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .bit-cell {
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .bit-cell .bidx {
+    display: block;
+    font-size: 8.5px;
+    color: rgba(255, 255, 255, 0.35);
+  }
+
+  .bit-cell.on {
+    color: #DF6459;
+    font-weight: 600;
+  }
+
+  .oled-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px 18px;
+    font-size: 13px;
+  }
+
+  .oled-meta .k {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    margin-bottom: 2px;
+  }
+
+  .oled-meta .v.red {
+    color: #DF6459;
+    font-weight: 600;
+  }
+
+  .hw-select-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .hw-select {
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid rgba(20, 21, 23, 0.22);
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    padding: 5px 8px;
+  }
+
+  /* ── FOCUS FILTERING & CLICK-TO-EXPAND ABBREVIATIONS ── */
+  [data-cat] { transition: opacity 160ms ease; }
+  body.focus-mode [data-cat].dimmed { opacity: 0.22; }
+
+  .abbr-tok {
+    cursor: pointer;
+    border-bottom: 1px dotted rgba(43, 89, 104, 0.48);
+    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  .abbr-tok:hover {
+    border-bottom-color: var(--accent-slate);
+    background: rgba(43, 89, 104, 0.08);
+  }
+
+  .abbr-tok.expanded {
+    font-family: var(--font-info);
+    font-weight: 500;
+    color: var(--accent-sage);
+    background: rgba(69, 97, 74, 0.10);
+    border-bottom: 1px solid var(--accent-sage);
+    padding: 0 3px;
+  }
+
+  /* ── FOOTER ── */
+  .sheet-footer {
+    padding-top: 18px;
+    border-top: 1px solid var(--hairline-strong);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  @media (max-width: 1080px) {
+    .molded-grid { grid-template-columns: repeat(2, 1fr); }
+    .cols-2 { grid-template-columns: 1fr; gap: 28px; }
+  }
+
+  @media (max-width: 680px) {
+    .sheet { padding: 24px 16px 48px; }
+    .top-nav { padding: 10px 16px; }
+    .molded-grid { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    :root { --bg: #FFFFFF; --surface: #F7F7F7; }
+    .top-nav, .hw-unit, .bg-stage { display: none !important; }
+    .sheet { padding: 0; max-width: 100%; }
+    .section { break-inside: avoid; }
+    body { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FIXED BEHIND-CONTENT ANIMATED NEO-BRUTALIST GRID + 3D MESH STAGE -->
+<div class="bg-stage" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-neo-sweep"></div>
+  <canvas id="bg-meshes"></canvas>
+</div>
+
+<nav class="top-nav" aria-label="Sheet navigation and filters">
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <span>cao // units 01–07 // register &amp; command sheet</span>
+  </div>
+  <div class="nav-links">
+    <a href="#sec-01">01.distinctions</a>
+    <a href="#sec-02">02.registers</a>
+    <a href="#sec-03">03.rtl/alsu</a>
+    <a href="#sec-04">04.instructions</a>
+    <a href="#sec-05">05.timing/int</a>
+    <a href="#sec-06">06.ctrl-words</a>
+    <a href="#sec-07">07.pipe/mem/io</a>
+    <span style="color:var(--hairline-strong)">|</span>
+    <button class="active" data-filter="all">all</button>
+    <button data-filter="reg">registers</button>
+    <button data-filter="instr">instructions</button>
+    <button data-filter="timing">timing</button>
+    <button data-filter="int">flags/int</button>
+    <button data-filter="cw">ctrl-words</button>
+    <button id="toggle-all-abbr" title="Toggle full forms for all abbreviations">expand abbrs</button>
+    <button onclick="window.print()">print</button>
+  </div>
+</nav>
+
+<main class="sheet">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-top">
+      <div class="outline-mark" aria-hidden="true">CAO<br>01–07</div>
+      <div class="hero-sub-block">
+        <div class="hero-eyebrow">EST SYLLABUS // COMPUTER ARCHITECTURE &amp; ORGANIZATION // SINGLE-SHEET SPEC</div>
+        <h1 class="hero-headline">Registers, Micro-Operations, Instructions, Timing, Interrupts &amp; Control Words</h1>
+        <p class="hero-lead">Unified one-sheet synthesis of Units 1–7 from Mano and lecture decks, written for direct readability with clear architectural separation between machine instructions, timing sequencers, interrupt flags, register-reference ops, and multi-register control words.</p>
+      </div>
+    </div>
+
+    <!-- ANALOG 7-SEGMENT SPEC STRIP -->
+    <div class="analog-strip" id="analog-toc"></div>
+  </header>
+
+  <!-- 01: FIVE CORE DISTINCTIONS (TACTILE MOLDED TILES) -->
+  <section id="sec-01" class="section" data-cat="reg instr timing int cw">
+    <div class="sec-head">
+      <div class="sec-head-left">
+        <span class="led-badge" data-led="01"></span>
+        <h2 class="sec-title">Five Core Architectural Distinctions</h2>
+      </div>
+      <span class="sec-meta">CONCEPTUAL BOUNDARY MATRIX</span>
+    </div>
+
+    <div class="molded-grid">
+      <article class="molded-tile" onclick="document.getElementById('sec-04').scrollIntoView()">
+        <span class="tile-num">1</span>
+        <div class="tile-kicker">Computer Instructions</div>
+        <h3 class="tile-title">16-Bit Machine Codes in RAM</h3>
+        <p class="tile-body">Fetched into <code>IR</code> and decoded via <code>IR(15)</code> and <code>IR(12–14)</code>. Covers Memory-Reference (<code>0–6 / 8–E</code>), Register-Reference (<code>7xxx</code>), and I/O (<code>Fxxx</code>) across <code>T0–T6</code>.</p>
+      </article>
+
+      <article class="molded-tile" onclick="document.getElementById('sec-05').scrollIntoView()">
+        <span class="tile-num">2</span>
+        <div class="tile-kicker">Timing &amp; Control Cycle</div>
+        <h3 class="tile-title">Hardware Sequencer T0–T15</h3>
+        <p class="tile-body">The <code>4-bit SC</code> feeds a <code>4×16</code> decoder (<code>T0–T15</code>); <code>IR(12–14)</code> feeds a <code>3×8</code> decoder (<code>D0–D7</code>). Logic gates assert <code>LD/INR/CLR</code> and reset <code>SC ← 0</code>.</p>
+      </article>
+
+      <article class="molded-tile" onclick="document.getElementById('sec-05').scrollIntoView()">
+        <span class="tile-num">3</span>
+        <div class="tile-kicker">Interrupts &amp; Flags</div>
+        <h3 class="tile-title">1-Bit State &amp; Flow Takeover</h3>
+        <p class="tile-body">Flags track status (Basic Computer <code>E, I, S, R, IEN, FGI, FGO</code>; CPU <code>C, S, Z, V</code>). When <code>IEN = 1</code>, pending requests hijack fetch into <code>RT0–RT2</code> or stack <code>VAD</code>.</p>
+      </article>
+
+      <article class="molded-tile" onclick="document.getElementById('sec-04').scrollIntoView()">
+        <span class="tile-num">4</span>
+        <div class="tile-kicker">Register-Ref Instructions</div>
+        <h3 class="tile-title">Zero-Memory Ops (7xxx)</h3>
+        <p class="tile-body">Triggered solely by <code>r = D7·I'·T3</code>. Bits <code>B11–B0</code> directly execute 12 single-cycle commands (<code>CLA..HLT</code>) on <code>AC, E, PC, S</code> without accessing memory.</p>
+      </article>
+
+      <article class="molded-tile" onclick="document.getElementById('sec-06').scrollIntoView()">
+        <span class="tile-num">5</span>
+        <div class="tile-kicker">General Reg &amp; Control Words</div>
+        <h3 class="tile-title">14-Bit Multi-Register ALU Bus</h3>
+        <p class="tile-body">Replaces single-<code>AC</code> with <code>R1–R7</code>. A 14-bit word <code>SELA(3) | SELB(3) | SELD(3) | OPR(5)</code> executes <code>Rd ← Ra op Rb</code> in one clock pulse.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 02: COMPLETE REGISTER INVENTORY UNITS 1-7 -->
+  <section id="sec-02" class="section" data-cat="reg">
+    <div class="sec-head">
+      <div class="sec-head-left">
+        <span class="led-badge" data-led="02"></span>
+        <h2 class="sec-title">Complete Register Inventory Across Units 1–7</h2>
+      </div>
+      <span class="sec-meta">ALL HARDWARE REGISTERS, WIDTHS &amp; CONTROL SIGNALS</span>
+    </div>
+
+    <div class="cols-2">
+      <div>
+        <h3 class="block-label">Units 1–3 — Logic, RTL &amp; Basic Computer <span>9 REGISTERS + 7 FLIP-FLOPS</span></h3>
+        <table>
+          <thead>
+            <tr><th>Unit</th><th>Register</th><th>Width</th><th>Control / Bus</th><th>Role &amp; Core Commands</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>U1</td><td><strong>SR / JK / D / T</strong></td><td>1 bit</td><td>Clock / Level</td><td>Binary cells: <code>Q⁺ = S+R'Q</code> · <code>JQ'+K'Q</code> · <code>D</code> · <code>T⊕Q</code></td></tr>
+            <tr><td>U2</td><td><strong>MAR, R1..Rn</strong></td><td>n bits</td><td><code>LD, INR, CLR</code></td><td>RTL registers; subfields <code>R(0–7)=L</code>, <code>R(8–15)=H</code></td></tr>
+            <tr><td>U3</td><td><strong>PC</strong></td><td>12 bits</td><td><code>LD, INR, CLR</code> · Bus <code>010</code></td><td>Next instruction address; <code>AR ← PC</code> (T0), <code>PC ← PC + 1</code></td></tr>
+            <tr><td>U3</td><td><strong>AR</strong></td><td>12 bits</td><td><code>LD, INR, CLR</code> · Bus <code>001</code></td><td>Always addresses Memory; <code>AR ← IR(0–11)</code>, <code>AR ← M[AR]</code></td></tr>
+            <tr><td>U3</td><td><strong>DR</strong></td><td>16 bits</td><td><code>LD, INR, CLR</code> · Bus <code>011</code></td><td>Memory operand buffer; feeds AC adder; <code>DR ← DR + 1</code> in <code>ISZ</code></td></tr>
+            <tr><td>U3</td><td><strong>AC</strong></td><td>16 bits</td><td><code>LD, INR, CLR</code> · Bus <code>100</code></td><td>Sole processor reg; receives input only from Adder&amp;Logic (<code>AC,DR,INPR</code>)</td></tr>
+            <tr><td>U3</td><td><strong>IR</strong></td><td>16 bits</td><td><code>LD</code> only · Bus <code>101</code></td><td>Holds fetched instruction: bit <code>15→I</code>, <code>12–14→D0..7</code>, <code>0–11→AR</code></td></tr>
+            <tr><td>U3</td><td><strong>TR</strong></td><td>16 bits</td><td><code>LD, INR, CLR</code> · Bus <code>110</code></td><td>Temporary data; saves <code>PC</code> on interrupt (<code>TR ← PC</code> at <code>RT0</code>)</td></tr>
+            <tr><td>U3</td><td><strong>INPR</strong></td><td>8 bits</td><td>Parallel to Adder</td><td>Keyboard input char; copied to <code>AC(0–7)</code> on <code>INP</code></td></tr>
+            <tr><td>U3</td><td><strong>OUTR</strong></td><td>8 bits</td><td><code>LD</code> from Bus(0–7)</td><td>Printer output char; loaded from <code>AC(0–7)</code> on <code>OUT</code></td></tr>
+            <tr><td>U3</td><td><strong>SC</strong></td><td>4 bits</td><td><code>INR, CLR</code></td><td>Sequence Counter; drives <code>4×16</code> decoder for timing <code>T0–T15</code></td></tr>
+            <tr><td>U3</td><td><strong>M[AR]</strong></td><td>4K×16</td><td><code>Read, Write</code> · Bus <code>111</code></td><td>Main memory; written only at <code>D3T4, D5T4, D6T6, RT1</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h3 class="block-label">Units 4–7 — CPU, Arithmetic, Memory &amp; I/O <span>EXTENDED REGISTERS</span></h3>
+        <table>
+          <thead>
+            <tr><th>Unit</th><th>Register</th><th>Size</th><th>Selection / Control</th><th>Role &amp; Core Commands</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>U4</td><td><strong>R1–R7</strong></td><td>n bits</td><td><code>SELA, SELB, SELD</code></td><td>General register file; <code>MUX A/B → ALU → 3×8 decoder</code></td></tr>
+            <tr><td>U4</td><td><strong>SP</strong></td><td>6b / addr</td><td><code>INR / DCR</code></td><td>Stack Pointer: 6-bit Reg stack (wraps 63→0), Memory stack (grows down)</td></tr>
+            <tr><td>U4</td><td><strong>XR, BR</strong></td><td>addr</td><td>EA Adder</td><td>Index Reg (<code>EA = XR + ADR</code>), Base Reg (<code>EA = BR + ADR</code>)</td></tr>
+            <tr><td>U4</td><td><strong>PSW</strong></td><td>word</td><td>Saved on stack</td><td>Program Status Word: holds flags <code>C, S, Z, V</code> and CPU mode bits</td></tr>
+            <tr><td>U4</td><td><strong>G, L, C</strong></td><td>window</td><td>RISC Window Ptr</td><td>Overlapped register windows: window <code>L+2C+G</code>, file <code>(L+C)W+G</code></td></tr>
+            <tr><td>U5</td><td><strong>B, Q, A, E</strong></td><td>n / 1</td><td>Signed-Mag Mult</td><td><code>B</code>=multiplicand, <code>Q</code>=multiplier, <code>A</code>=partial prod, <code>E</code>=carry; <code>shr EAQ</code></td></tr>
+            <tr><td>U5</td><td><strong>BR, QR, AC, Qn+1</strong></td><td>n / 1</td><td>Booth's Mult</td><td>2's comp mult: <code>10→AC−BR</code>, <code>01→AC+BR</code>; <code>ashr AC,QR,Qn+1</code></td></tr>
+            <tr><td>U5</td><td><strong>IF/ID/EX/MEM</strong></td><td>latches</td><td>Pipeline clock <code>tp</code></td><td>Inter-stage latches + <code>FIFO</code> prefetch + <code>BTB</code> + Loop Buffer</td></tr>
+            <tr><td>U6</td><td><strong>A, K, M</strong></td><td>n / m</td><td>CAM Match Logic</td><td>Associative Mem: <code>A</code>=Argument, <code>K</code>=Key mask, <code>M</code>=Match vector</td></tr>
+            <tr><td>U6</td><td><strong>TLB / PTBR</strong></td><td>m entries</td><td>MMU Lookup</td><td>Translation Lookaside Buffer + Page Table + <code>Base / Limit</code> protection</td></tr>
+            <tr><td>U6</td><td><strong>Bank AR, DR</strong></td><td>addr/word</td><td>Interleaving</td><td>Per-module registers allowing overlapped parallel bank access</td></tr>
+            <tr><td>U7</td><td><strong>Data/Ctrl/Stat</strong></td><td>port</td><td><code>CS, RS1, RS0</code></td><td>I/O interface regs + <code>UART</code> TX/RX shift regs; <code>Interrupt / Mask</code> regs</td></tr>
+            <tr><td>U7</td><td><strong>AR, WCR, CR</strong></td><td>DMA</td><td><code>DS, RS</code> · <code>BR / BG</code></td><td>DMA Address (<code>AR+1</code>), Word Count (<code>WC−1</code>), Control (<code>RD/WR/GO</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03: UNITS 1 & 2 FOUNDATIONS, RTL & ALSU -->
+  <section id="sec-03" class="section" data-cat="reg timing">
+    <div class="sec-head">
+      <div class="sec-head-left">
+        <span class="led-badge" data-led="03"></span>
+        <h2 class="sec-title">Units 1 &amp; 2 — Logic Foundations, RTL &amp; Microoperation Commands</h2>
+      </div>
+      <span class="sec-meta">REPRESENTATION · BUS TRANSFERS · ARITHMETIC · LOGIC · SHIFT · ALSU</span>
+    </div>
+
+    <div class="cols-2">
+      <div>
+        <h3 class="block-label">Unit 1 Formulas &amp; Flip-Flops <span>DIGITAL PRIMITIVES</span></h3>
+        <div class="formula-line">
+          Signed 2's Comp Overflow: V = C_in(MSB) ⊕ C_out(MSB)<br>
+          IEEE-754 32-bit: S(1) | E(8, bias 127) | M(23) &nbsp;·&nbsp; 64-bit: S(1) | E(11, bias 1023) | M(52)<br>
+          Value = (−1)^S × 1.M × 2^(E − bias) &nbsp;·&nbsp; MUX tree: (N−1)/(k−1) · Decoders: m2/m1
+        </div>
+        <table>
+          <thead><tr><th>FF</th><th>00</th><th>01</th><th>10</th><th>11</th><th>Characteristic Equation</th></tr></thead>
+          <tbody>
+            <tr><td><strong>SR</strong></td><td>Hold</td><td>Reset (0)</td><td>Set (1)</td><td>Invalid</td><td><code>Q(t+1) = S + R'Q</code> (with <code>SR = 0</code>)</td></tr>
+            <tr><td><strong>JK</strong></td><td>Hold</td><td>Reset (0)</td><td>Set (1)</td><td>Toggle</td><td><code>Q(t+1) = JQ' + K'Q</code></td></tr>
+            <tr><td><strong>D</strong></td><td colspan="4"><code>0 → 0</code>, <code>1 → 1</code> (transparent / delay)</td><td><code>Q(t+1) = D</code></td></tr>
+            <tr><td><strong>T</strong></td><td colspan="2"><code>0 → Hold</code></td><td colspan="2"><code>1 → Toggle</code></td><td><code>Q(t+1) = T ⊕ Q</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="block-label">Unit 2 RTL Rules, Common Bus &amp; Adder-Subtractor <span>1 CLOCK PULSE</span></h3>
+        <ul class="clean-list">
+          <li><b>Notation</b>: <code>P: R2 ← R1</code> transfers on clock edge when <code>P=1</code>. <code>T: R2←R1, R1←R2</code> is a valid simultaneous swap.</li>
+          <li><b>Illegal RTL</b>: Writing two sources to one reg (<code>R1←R2, R1←R3</code>), or loading &amp; incrementing together (<code>PC←AR, PC←PC+1</code>), or <code>AR←AR', AR←0</code>.</li>
+          <li><b>Bus Construction</b>: MUX bus for N regs of K bits needs <code>K</code> MUXes of <code>N×1</code>; 3-state bus needs <code>N×K</code> buffers + <code>log₂N→N</code> decoder (<code>0 = high-Z</code>).</li>
+          <li><b>Binary Adder-Subtractor</b>: Each <code>B_i</code> passes through XOR with mode <code>M</code> (and <code>C0 = M</code>): <code>M=0 → A+B</code>, <code>M=1 → A+B'+1 (A−B)</code>.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="block-label">Logic Bit-Manipulation Applications <span>A = 1010, B = 1100</span></h3>
+        <table>
+          <thead><tr><th>Operation</th><th>Microoperation</th><th>Effect on Register A (using Mask B)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Selective Set</strong></td><td><code>A ← A ∨ B</code></td><td>Sets bits of A to 1 wherever B = 1</td></tr>
+            <tr><td><strong>Selective Comp</strong></td><td><code>A ← A ⊕ B</code></td><td>Complements bits of A wherever B = 1</td></tr>
+            <tr><td><strong>Selective Clear</strong></td><td><code>A ← A ∧ B'</code></td><td>Clears bits of A to 0 wherever B = 1</td></tr>
+            <tr><td><strong>Mask / Clear</strong></td><td><code>A ← A ∧ B</code></td><td>Clears bits of A where B = 0; keeps where B = 1</td></tr>
+            <tr><td><strong>Compare</strong></td><td><code>A ← A ⊕ B</code></td><td>Result is all zeros iff A == B</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="block-label">Unified Arithmetic Logic Shift Unit (ALSU) <span>S3 S2 S1 S0 Cin</span></h3>
+        <table>
+          <thead><tr><th>S3 S2 S1 S0 Cin</th><th>Output F</th><th>Microoperation Class</th></tr></thead>
+          <tbody>
+            <tr><td><code>0 0 0 0 0 / 1</code></td><td><code>F = A</code> / <code>F = A + 1</code></td><td>Arithmetic: Transfer A / Increment A</td></tr>
+            <tr><td><code>0 0 0 1 0 / 1</code></td><td><code>F = A + B</code> / <code>F = A + B + 1</code></td><td>Arithmetic: Add / Add with carry</td></tr>
+            <tr><td><code>0 0 1 0 0 / 1</code></td><td><code>F = A + B'</code> / <code>F = A + B' + 1</code></td><td>Arithmetic: Sub with borrow / Subtract</td></tr>
+            <tr><td><code>0 0 1 1 0 / 1</code></td><td><code>F = A − 1</code> / <code>F = A</code></td><td>Arithmetic: Decrement A / Transfer A</td></tr>
+            <tr><td><code>0 1 00 / 01 x</code></td><td><code>F = A ∧ B</code> / <code>F = A ∨ B</code></td><td>Logic: AND / OR</td></tr>
+            <tr><td><code>0 1 10 / 11 x</code></td><td><code>F = A ⊕ B</code> / <code>F = A'</code></td><td>Logic: XOR / Complement A</td></tr>
+            <tr><td><code>1 0 x x x</code></td><td><code>F = shr A</code></td><td>Shift Right (<code>ashr</code> preserves sign bit)</td></tr>
+            <tr><td><code>1 1 x x x</code></td><td><code>F = shl A</code></td><td>Shift Left (<code>Vs = Rn−1 ⊕ Rn−2</code> overflow)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04: UNIT 3 COMPUTER INSTRUCTIONS, RRI, IOI, COMMON BUS -->
+  <section id="sec-04" class="section" data-cat="instr reg">
+    <div class="sec-head">
+      <div class="sec-head-left">
+        <span class="led-badge" data-led="04"></span>
+        <h2 class="sec-title">Unit 3 — Computer Instructions (MRI) vs Register-Reference (RRI) vs I/O (IOI)</h2>
+      </div>
+      <span class="sec-meta">ALL 25 BASIC COMPUTER INSTRUCTIONS · HEX · COMMON BUS</span>
+    </div>
+
+    <div class="cols-2">
+      <div>
+        <h3 class="block-label">Three 16-Bit Formats &amp; Memory-Reference (MRI) <span>D0–D6 · T4–T6</span></h3>
+        <table>
+          <thead><tr><th>Format</th><th>Bit 15</th><th>Bits 14–12</th><th>Bits 11–0</th><th>Hex Range</th><th>Control Signal</th></tr></thead>
+          <tbody>
+            <tr><td><strong>MRI</strong></td><td><code>I</code> (0/1)</td><td><code>000–110</code></td><td>12-bit Address</td><td><code>0–6</code> / <code>8–E</code></td><td><code>D7'·I'</code> / <code>D7'·I</code></td></tr>
+            <tr><td><strong>RRI</strong></td><td><code>0</code></td><td><code>111</code></td><td>One bit <code>B11..B0</code></td><td><code>7xxx</code></td><td><code>r = D7·I'·T3</code></td></tr>
+            <tr><td><strong>IOI</strong></td><td><code>1</code></td><td><code>111</code></td><td>One bit <code>B11..B6</code></td><td><code>Fxxx</code></td><td><code>p = D7·I·T3</code></td></tr>
+          </tbody>
+        </table>
+
+        <table>
+          <thead><tr><th>Sym</th><th>Dec</th><th>Dir / Ind</th><th>Execution RTL (starts at T4; EA in AR)</th><th>Function</th></tr></thead>
+          <tbody>
+            <tr><td><strong>AND</strong></td><td><code>D0</code></td><td><code>0xxx / 8xxx</code></td><td><code>D0T4: DR ← M[AR]</code> · <code>D0T5: AC ← AC ∧ DR, SC ← 0</code></td><td>AND word to AC</td></tr>
+            <tr><td><strong>ADD</strong></td><td><code>D1</code></td><td><code>1xxx / 9xxx</code></td><td><code>D1T4: DR ← M[AR]</code> · <code>D1T5: AC ← AC + DR, E ← Cout, SC ← 0</code></td><td>Add to AC, carry→E</td></tr>
+            <tr><td><strong>LDA</strong></td><td><code>D2</code></td><td><code>2xxx / Axxx</code></td><td><code>D2T4: DR ← M[AR]</code> · <code>D2T5: AC ← DR, SC ← 0</code></td><td>Load via DR to AC</td></tr>
+            <tr><td><strong>STA</strong></td><td><code>D3</code></td><td><code>3xxx / Bxxx</code></td><td><code>D3T4: M[AR] ← AC, SC ← 0</code></td><td>Store AC (shortest)</td></tr>
+            <tr><td><strong>BUN</strong></td><td><code>D4</code></td><td><code>4xxx / Cxxx</code></td><td><code>D4T4: PC ← AR, SC ← 0</code></td><td>Unconditional branch</td></tr>
+            <tr><td><strong>BSA</strong></td><td><code>D5</code></td><td><code>5xxx / Dxxx</code></td><td><code>D5T4: M[AR] ← PC, AR ← AR + 1</code> · <code>D5T5: PC ← AR, SC ← 0</code></td><td>Subroutine call</td></tr>
+            <tr><td><strong>ISZ</strong></td><td><code>D6</code></td><td><code>6xxx / Exxx</code></td><td><code>D6T4: DR←M[AR]</code> · <code>T5: DR←DR+1</code> · <code>T6: M[AR]←DR, if(DR=0) PC←PC+1, SC←0</code></td><td>Loop counter (longest)</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="block-label">16-Bit Common Bus Select Lines (S2 S1 S0) <span>A-P-D-A-I-T-M</span></h3>
+        <table>
+          <thead><tr><th>000</th><th>001</th><th>010</th><th>011</th><th>100</th><th>101</th><th>110</th><th>111</th></tr></thead>
+          <tbody>
+            <tr><td>None</td><td><strong>AR</strong> (12b)</td><td><strong>PC</strong> (12b)</td><td><strong>DR</strong> (16b)</td><td><strong>AC</strong> (16b)</td><td><strong>IR</strong> (16b)</td><td><strong>TR</strong> (16b)</td><td><strong>M[AR]</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h3 class="block-label">Register-Reference (7xxx) &amp; Input-Output (Fxxx) <span>SINGLE CYCLE T3</span></h3>
+        <table>
+          <thead><tr><th>Sym</th><th>Hex</th><th>Ctrl</th><th>Microoperation (all end with SC ← 0)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>CLA</strong></td><td><code>7800</code></td><td><code>rB11</code></td><td><code>AC ← 0</code> (Clear AC)</td></tr>
+            <tr><td><strong>CLE</strong></td><td><code>7400</code></td><td><code>rB10</code></td><td><code>E ← 0</code> (Clear E)</td></tr>
+            <tr><td><strong>CMA</strong></td><td><code>7200</code></td><td><code>rB9</code></td><td><code>AC ← AC'</code> (Complement AC)</td></tr>
+            <tr><td><strong>CME</strong></td><td><code>7100</code></td><td><code>rB8</code></td><td><code>E ← E'</code> (Complement E)</td></tr>
+            <tr><td><strong>CIR</strong></td><td><code>7080</code></td><td><code>rB7</code></td><td><code>AC ← shr AC, AC(15) ← E, E ← AC(0)</code></td></tr>
+            <tr><td><strong>CIL</strong></td><td><code>7040</code></td><td><code>rB6</code></td><td><code>AC ← shl AC, AC(0) ← E, E ← AC(15)</code></td></tr>
+            <tr><td><strong>INC</strong></td><td><code>7020</code></td><td><code>rB5</code></td><td><code>AC ← AC + 1</code> (Increment AC)</td></tr>
+            <tr><td><strong>SPA</strong></td><td><code>7010</code></td><td><code>rB4</code></td><td><code>if (AC(15) = 0) then PC ← PC + 1</code></td></tr>
+            <tr><td><strong>SNA</strong></td><td><code>7008</code></td><td><code>rB3</code></td><td><code>if (AC(15) = 1) then PC ← PC + 1</code></td></tr>
+            <tr><td><strong>SZA</strong></td><td><code>7004</code></td><td><code>rB2</code></td><td><code>if (AC = 0) then PC ← PC + 1</code></td></tr>
+            <tr><td><strong>SZE</strong></td><td><code>7002</code></td><td><code>rB1</code></td><td><code>if (E = 0) then PC ← PC + 1</code></td></tr>
+            <tr><td><strong>HLT</strong></td><td><code>7001</code></td><td><code>rB0</code></td><td><code>S ← 0</code> (Stop start-stop flip-flop)</td></tr>
+          </tbody>
+        </table>
+
+        <div class="subhead-rule">Input-Output Reference Instructions · p = D7 · I · T3 (SC ← 0)</div>
+        <table>
+          <thead><tr><th>Sym</th><th>Hex</th><th>Ctrl</th><th>Microoperation</th></tr></thead>
+          <tbody>
+            <tr><td><strong>INP</strong></td><td><code>F800</code></td><td><code>pB11</code></td><td><code>AC(0–7) ← INPR, FGI ← 0</code></td></tr>
+            <tr><td><strong>OUT</strong></td><td><code>F400</code></td><td><code>pB10</code></td><td><code>OUTR ← AC(0–7), FGO ← 0</code></td></tr>
+            <tr><td><strong>SKI</strong></td><td><code>F200</code></td><td><code>pB9</code></td><td><code>if (FGI = 1) then PC ← PC + 1</code></td></tr>
+            <tr><td><strong>SKO</strong></td><td><code>F100</code></td><td><code>pB8</code></td><td><code>if (FGO = 1) then PC ← PC + 1</code></td></tr>
+            <tr><td><strong>ION</strong></td><td><code>F080</code></td><td><code>pB7</code></td><td><code>IEN ← 1</code> (Enable Interrupts)</td></tr>
+            <tr><td><strong>IOF</strong></td><td><code>F040</code></td><td><code>pB6</code></td><td><code>IEN ← 0</code> (Disable Interrupts)</td></tr>
+          </tbody>
+        </table>
+
+        <!-- TACTILE INTERACTIVE UNIT 3 DECODER -->
+        <div class="hw-unit">
+          <div class="hw-head">
+            <span>Unit 3 // 16-Bit IR Hardware Decoder</span>
+            <button class="hw-btn" id="u3-ind-toggle">I = 0 (direct)</button>
+          </div>
+          <div class="chip-row" id="u3-chips"></div>
+          <div class="oled-screen">
+            <div class="bit-strip" id="u3-bits"></div>
+            <div class="oled-meta">
+              <div><span class="k">hex instruction</span><span class="v red" id="u3-hex">0x0200</span></div>
+              <div><span class="k">decoder path</span><span class="v" id="u3-ctrl">MRI · D0</span></div>
+              <div><span class="k">bus s2s1s0</span><span class="v" id="u3-bus">111 (M)</span></div>
+              <div><span class="k">rtl micro-sequence</span><span class="v" id="u3-rtl">T4:DR←M[AR]</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05: TIMING & CONTROL CYCLE + INTERRUPTS & FLAGS -->
+  <section id="sec-05" class="section" data-cat="timing int">
+    <div class="sec-head">
+      <div class="sec-head-left">
+        <span class="led-badge" data-led="05"></span>
+        <h2 class="sec-title">Units 3, 4 &amp; 7 — Timing &amp; Control Cycle, Interrupts &amp; Flags</h2>
+      </div>
+      <span class="sec-meta">TABLE 5-6 · CONTROL GATES · PSW · PRIORITY INTERRUPTS</span>
+    </div>
+
+    <div class="cols-2">
+      <div>
+        <h3 class="block-label">Basic Computer Timing &amp; Control Cycle (Table 5-6) <span>SC → T0–T15</span></h3>
+        <table>
+          <thead><tr><th>Phase</th><th>Control Condition</th><th>Microoperations</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Fetch</strong></td><td><code>R'·T0</code></td><td><code>AR ← PC</code> (<code>S2S1S0 = 010</code>, <code>LD(AR)</code>)</td></tr>
+            <tr><td><strong>Fetch</strong></td><td><code>R'·T1</code></td><td><code>IR ← M[AR], PC ← PC + 1</code></td></tr>
+            <tr><td><strong>Decode</strong></td><td><code>R'·T2</code></td><td><code>D0..D7 ← Decode IR(12–14), AR ← IR(0–11), I ← IR(15)</code></td></tr>
+            <tr><td><strong>Indirect</strong></td><td><code>D7'·I·T3</code></td><td><code>AR ← M[AR]</code> (resolve indirect EA)</td></tr>
+            <tr><td><strong>Direct</strong></td><td><code>D7'·I'·T3</code></td><td>Idle (proceed directly to <code>T4</code>)</td></tr>
+            <tr><td><strong>RRI Exec</strong></td><td><code>D7·I'·T3 (r)</code></td><td>Execute <code>B11–B0</code> operation, <code>SC ← 0</code></td></tr>
+            <tr><td><strong>IOI Exec</strong></td><td><code>D7·I·T3 (p)</code></td><td>Execute <code>B11–B6</code> operation, <code>SC ← 0</code></td></tr>
+            <tr><td><strong>MRI Exec</strong></td><td><code>D0..D6 · T4–T6</code></td><td>Execute memory instruction, end with <code>SC ← 0</code></td></tr>
+            <tr><td><strong>Int Trigger</strong></td><td><code>T0'T1'T2'·IEN·(FGI+FGO)</code></td><td><code>R ← 1</code> (enters interrupt cycle after current instr)</td></tr>
+            <tr><td><strong>Int Cycle</strong></td><td><code>RT0 / RT1 / RT2</code></td><td><code>AR←0, TR←PC</code> / <code>M[0]←TR, PC←0</code> / <code>PC←1, IEN←0, R←0, SC←0</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="formula-line">
+          M[AR] Write = D3T4 + D5T4 + D6T6 + RT1 &nbsp;|&nbsp; LD(AR) = R'T0 + R'T2 + D7'IT3<br>
+          CLR(SC) = RT2 + D7T3(I' + I) + (D0 + D1 + D2 + D5)T5 + (D3 + D4)T4 + D6T6<br>
+          INR(PC) = R'T1 + RT2 + D6T6·(DR=0) + skip conditions &nbsp;|&nbsp; Bus x1(AR) = D4T4 + D5T5
+        </div>
+        <p class="quiet-note"><strong>Hardwired vs Microprogrammed:</strong> Hardwired uses gates, FFs, and decoders (fast, fixed). Microprogrammed stores control words in control memory (slower, reprogrammable).</p>
+      </div>
+
+      <div>
+        <h3 class="block-label">All Flags &amp; Status Bits (Units 3–6) <span>1-BIT STATE MATRIX</span></h3>
+        <table>
+          <thead><tr><th>Unit</th><th>Flag(s)</th><th>Meaning, Set / Clear Rules &amp; Branch Conditions</th></tr></thead>
+          <tbody>
+            <tr><td>U3</td><td><strong>I, S, E</strong></td><td><code>I=IR(15)</code> indirect; <code>S</code> run/halt (<code>HLT→0</code>); <code>E</code> carry-out (<code>CLE,CME,CIR,CIL</code>)</td></tr>
+            <tr><td>U3</td><td><strong>R, IEN</strong></td><td><code>R=1</code> enters interrupt cycle; <code>IEN</code> enables interrupts (<code>ION→1</code>, <code>IOF→0</code>)</td></tr>
+            <tr><td>U3</td><td><strong>FGI, FGO</strong></td><td>Keyboard <code>FGI</code> (init 0, key→1, <code>INP→0</code>); Printer <code>FGO</code> (init 1, <code>OUT→0</code>, done→1)</td></tr>
+            <tr><td>U4</td><td><strong>C, S, Z, V</strong></td><td>PSW: Carry (<code>C8</code>), Sign (MSB), Zero (<code>res=0</code>), Overflow (<code>V = C7 ⊕ C8</code>)</td></tr>
+            <tr><td>U4</td><td><strong>Branches</strong></td><td><code>BZ/BNZ</code> (Z) · <code>BC/BNC</code> (C) · <code>BP/BM</code> (S) · <code>BV/BNV</code> (V) · <code>BHI</code> (C∧Z') · <code>BGT</code> ((S⊕V)'∧Z')</td></tr>
+            <tr><td>U4/6</td><td><strong>Stack / Mem</strong></td><td>Stack <code>FULL, EMTY</code> (init 0,1) · Cache/Page <code>Valid</code> (0=fault), <code>Dirty</code>, <code>Ref</code> (LRU)</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="block-label">Interrupt Classification &amp; Priority (U3, U4, U7) <span>FLOW</span></h3>
+        <table>
+          <thead><tr><th>Class / Method</th><th>Timing / Hardware</th><th>Behavior &amp; Vectoring</th></tr></thead>
+          <tbody>
+            <tr><td><strong>External (U4)</strong></td><td>Asynchronous (I/O, timer, power)</td><td>Maskable (<code>EI/DI</code>) or Non-Maskable (NMI, power fail)</td></tr>
+            <tr><td><strong>Internal Trap</strong></td><td>Synchronous (overflow, div/0, op)</td><td>Repeats at same instruction; traps to OS handler</td></tr>
+            <tr><td><strong>Software</strong></td><td>Instruction (<code>SVC</code>, <code>INT n</code>)</td><td>Controlled switch from User mode → Supervisor mode</td></tr>
+            <tr><td><strong>Daisy Chain (U7)</strong></td><td>Serial <code>PI → PO</code></td><td>Closest to CPU = highest priority; <code>PI=1,Req=1 → PO=0</code> + <code>VAD</code></td></tr>
+            <tr><td><strong>Parallel (U7)</strong></td><td><code>Interrupt + Mask Reg + Encoder</code></td><td>Generates <code>IST</code> + <code>VAD</code>; Req = <code>IST · IEN</code></td></tr>
+          </tbody>
+        </table>
+        <div class="formula-line">
+          U3 Return: ISR ends with ION then BUN 0 I &nbsp;|&nbsp; U7 Vector Cycle: SP←SP−1, M[SP]←PC, INTACK←1, PC←VAD, IEN←0
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06: UNIT 4 GENERAL REGISTER ORG, CONTROL WORDS, STACK & ADDRESSING -->
+  <section id="sec-06" class="section" data-cat="cw instr reg">
+    <div class="sec-head">
+      <div class="sec-head-left">
+        <span class="led-badge" data-led="06"></span>
+        <h2 class="sec-title">Unit 4 — General Register Organisation, 14-Bit Control Words &amp; CPU ISA</h2>
+      </div>
+      <span class="sec-meta">SELA · SELB · SELD · OPR · STACK · 12 ADDRESSING MODES · RISC/CISC</span>
+    </div>
+
+    <div class="cols-2">
+      <div>
+        <h3 class="block-label">7-Register Bus &amp; 14-Bit Control Word <span>SELA(3) | SELB(3) | SELD(3) | OPR(5)</span></h3>
+        <table>
+          <thead><tr><th>Binary Code</th><th>SELA (MUX A)</th><th>SELB (MUX B)</th><th>SELD (3×8 Decoder)</th></tr></thead>
+          <tbody>
+            <tr><td><code>000</code></td><td>External Input</td><td>External Input</td><td>None (result on Output bus only)</td></tr>
+            <tr><td><code>001 – 111</code></td><td><code>R1 – R7</code></td><td><code>R1 – R7</code></td><td><code>R1 – R7</code></td></tr>
+          </tbody>
+        </table>
+
+        <table>
+          <thead><tr><th>OPR</th><th>Sym</th><th>ALU Action</th><th>OPR</th><th>Sym</th><th>ALU Action</th></tr></thead>
+          <tbody>
+            <tr><td><code>00000</code></td><td><strong>TSFA</strong></td><td>Transfer A (<code>A</code>)</td><td><code>01000</code></td><td><strong>AND</strong></td><td><code>A ∧ B</code></td></tr>
+            <tr><td><code>00001</code></td><td><strong>INCA</strong></td><td>Increment A (<code>A + 1</code>)</td><td><code>01010</code></td><td><strong>OR</strong></td><td><code>A ∨ B</code></td></tr>
+            <tr><td><code>00010</code></td><td><strong>ADD</strong></td><td>Add (<code>A + B</code>)</td><td><code>01100</code></td><td><strong>XOR</strong></td><td><code>A ⊕ B</code> (use for <code>R←0</code>)</td></tr>
+            <tr><td><code>00101</code></td><td><strong>SUB</strong></td><td>Subtract (<code>A − B</code>)</td><td><code>01110</code></td><td><strong>COMA</strong></td><td>Complement A (<code>A'</code>)</td></tr>
+            <tr><td><code>00110</code></td><td><strong>DECA</strong></td><td>Decrement A (<code>A − 1</code>)</td><td><code>10000</code></td><td><strong>SHRA</strong></td><td>Shift right A (<code>shr A</code>)</td></tr>
+            <tr><td></td><td></td><td></td><td><code>11000</code></td><td><strong>SHLA</strong></td><td>Shift left A (<code>shl A</code>)</td></tr>
+          </tbody>
+        </table>
+
+        <!-- TACTILE INTERACTIVE 14-BIT CONTROL WORD PATCHBAY -->
+        <div class="hw-unit">
+          <div class="hw-head">
+            <span>Unit 4 // 14-Bit Control Word Patchbay</span>
+            <span>SELA(3) · SELB(3) · SELD(3) · OPR(5)</span>
+          </div>
+          <div class="chip-row" id="cw-presets">
+            <button class="hw-btn" data-p="010,011,001,00101">R1 ← R2 − R3</button>
+            <button class="hw-btn" data-p="100,101,100,01010">R4 ← R4 ∨ R5</button>
+            <button class="hw-btn" data-p="110,000,110,00001">R6 ← R6 + 1</button>
+            <button class="hw-btn" data-p="001,000,111,00000">R7 ← R1</button>
+            <button class="hw-btn" data-p="010,000,000,00000">Output ← R2</button>
+            <button class="hw-btn" data-p="101,101,101,01100">R5 ← 0 (XOR)</button>
+            <button class="hw-btn" data-p="100,000,100,11000">R4 ← shl R4</button>
+          </div>
+          <div class="hw-select-row">
+            <select class="hw-select" id="cw-sela" aria-label="SELA"></select>
+            <select class="hw-select" id="cw-selb" aria-label="SELB"></select>
+            <select class="hw-select" id="cw-seld" aria-label="SELD"></select>
+            <select class="hw-select" id="cw-opr" aria-label="OPR"></select>
+          </div>
+          <div class="oled-screen">
+            <div class="oled-meta">
+              <div><span class="k">14-bit control word</span><span class="v red" id="cw-bin">010 011 001 00101</span></div>
+              <div><span class="k">hex / octal</span><span class="v" id="cw-hex">0x0CC5</span></div>
+              <div><span class="k">rtl micro-operation</span><span class="v" id="cw-rtl">R1 ← R2 − R3</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="block-label">Stack Organization &amp; Instruction Formats <span>0 / 1 / 2 / 3 ADDRESS</span></h3>
+        <table>
+          <thead><tr><th>Stack / Call</th><th>PUSH / CALL Microoperations</th><th>POP / RET Microoperations</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Register (64w)</strong></td><td><code>SP←SP+1, M[SP]←DR, if(SP=0) FULL←1, EMTY←0</code></td><td><code>DR←M[SP], SP←SP−1, if(SP=0) EMTY←1, FULL←0</code></td></tr>
+            <tr><td><strong>Memory Stack</strong></td><td><code>SP←SP−1, M[SP]←DR</code> (grows downward)</td><td><code>DR←M[SP], SP←SP+1</code> (limit regs check)</td></tr>
+            <tr><td><strong>Subroutine</strong></td><td><code>CALL: SP←SP−1, M[SP]←PC, PC←EA</code></td><td><code>RET: PC←M[SP], SP←SP+1</code></td></tr>
+          </tbody>
+        </table>
+        <p class="quiet-note"><strong>Formats for X=(A+B)*(C+D):</strong> <b>3-addr</b> 3 instr (<code>ADD R1,A,B</code>, shortest prog); <b>2-addr</b> 6 instr (<code>MOV R1,A; ADD R1,B</code>, most common); <b>1-addr</b> 7 instr (implied <code>AC</code>, uses <code>LOAD/STORE</code> + temp <code>T</code>); <b>0-addr</b> 8 instr (stack RPN <code>AB+CD+*</code>).</p>
+
+        <h3 class="block-label">All 12 Addressing Modes &amp; CPU Instruction Groups <span>RISC vs CISC</span></h3>
+        <table>
+          <thead><tr><th>Mode</th><th>Effective Address (EA)</th><th>Syntax</th><th>Mode</th><th>Effective Address (EA)</th><th>Syntax</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Implied</strong></td><td>AC or Top of Stack</td><td><code>CMA</code></td><td><strong>Direct</strong></td><td><code>EA = ADR</code> (1 mem ref)</td><td><code>LD ADR</code></td></tr>
+            <tr><td><strong>Immediate</strong></td><td>Operand inside instr</td><td><code>LD #NBR</code></td><td><strong>Indirect</strong></td><td><code>EA = M[ADR]</code> (2 refs)</td><td><code>LD @ADR</code></td></tr>
+            <tr><td><strong>Register</strong></td><td>Operand in register</td><td><code>LD R1</code></td><td><strong>Relative</strong></td><td><code>EA = PC + ADR</code> (post-fetch)</td><td><code>LD $ADR</code></td></tr>
+            <tr><td><strong>Reg Indir</strong></td><td><code>EA = (R1)</code></td><td><code>LD (R1)</code></td><td><strong>Indexed</strong></td><td><code>EA = XR + ADR</code> (arrays)</td><td><code>LD ADR(X)</code></td></tr>
+            <tr><td><strong>Autoinc</strong></td><td><code>EA=(R1)</code>, then <code>R1←R1+1</code></td><td><code>LD (R1)+</code></td><td><strong>Base Reg</strong></td><td><code>EA = BR + ADR</code> (reloc)</td><td>Relocation</td></tr>
+            <tr><td><strong>Autodec</strong></td><td><code>R1←R1−1</code>, then <code>EA=(R1)</code></td><td><code>LD −(R1)</code></td><td><strong>Stack</strong></td><td>Top of Stack (TOS)</td><td><code>ADD</code></td></tr>
+          </tbody>
+        </table>
+        <p class="quiet-note"><strong>Data Transfer:</strong> <code>LD, ST, MOV, XCH, IN, OUT, PUSH, POP</code>. <strong>Manipulation:</strong> Arith (<code>ADDC, SUBB, NEG</code>), Logic (<code>CLR, COM, CLRC, SETC, COMC, EI, DI</code>), Shift (<code>SHR, SHL, SHRA, SHLA, ROR, ROL, RORC, ROLC</code>). <strong>Control:</strong> <code>BR, JMP, SKP, CALL, RET, CMP, TEST</code>. <strong>RISC vs CISC:</strong> RISC = fixed length, hardwired, Load/Store, CPI≈1, reg windows; CISC = variable, microcode, many modes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07: UNITS 5, 6 & 7 -->
+  <section id="sec-07" class="section" data-cat="reg timing int">
+    <div class="sec-head">
+      <div class="sec-head-left">
+        <span class="led-badge" data-led="07"></span>
+        <h2 class="sec-title">Units 5, 6 &amp; 7 — Arithmetic, Pipelining, Memory Unit &amp; I/O–Multiprocessors</h2>
+      </div>
+      <span class="sec-meta">BOOTH · HAZARDS · CACHE/CAM/VM · DMA/IOP/ARBITRATION/TSL</span>
+    </div>
+
+    <div class="cols-2">
+      <div>
+        <h3 class="block-label">Unit 5 — Multiplication &amp; Pipeline Control <span>BOOTH + HAZARDS</span></h3>
+        <table>
+          <thead><tr><th>Algorithm</th><th>Registers</th><th>Per-Step Register Commands (SC counts n → 0)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Signed-Mag</strong></td><td><code>B, Q, A, E, SC</code></td><td>Sign = <code>Bs⊕Qs</code>. If <code>Qn=1</code>: <code>EA ← A + B</code>; then <code>shr EAQ</code>, <code>SC ← SC − 1</code></td></tr>
+            <tr><td><strong>Booth (2's)</strong></td><td><code>BR, QR, AC, Qn+1, SC</code></td><td><code>QnQn+1 = 10 → AC ← AC + BR' + 1</code> · <code>01 → AC ← AC + BR</code> · <code>00/11 → shift</code> · <code>ashr AC,QR,Qn+1</code></td></tr>
+          </tbody>
+        </table>
+        <ul class="clean-list">
+          <li><b>Pipelines</b>: Mano 4-stage (<code>FI, DA, FO, EX</code>); MIPS 5-stage (<code>IF, ID, EX, MEM, WB</code>); RISC 3-stage (<code>I, A, E</code> using compiler <code>Delayed Load</code> &amp; <code>Delayed Branch</code> with <code>NOP</code>); FP Adder (Compare exp → Align mantissas → Add/Sub → Normalize).</li>
+          <li><b>Dependencies &amp; Hazards</b>: <code>RAW</code> (true; bypass/1-stall load-use), <code>WAR</code> (anti), <code>WAW</code> (output — removed by register renaming). Hazards: Structural (split I/D cache), Data (interlock/forward), Control (<code>BTB</code>, prediction, loop buffer, flush).</li>
+        </ul>
+        <div class="formula-line">T_pipe = (k + n − 1)·tp &nbsp;|&nbsp; tp = max(stage) + t_reg &nbsp;|&nbsp; S_max = k &nbsp;|&nbsp; CPI = 1 + stalls</div>
+
+        <h3 class="block-label">Unit 6 — Cache, CAM, Interleaving &amp; Virtual Memory <span>MAPPING</span></h3>
+        <table>
+          <thead><tr><th>Memory Tech</th><th>Address Split &amp; Hardware</th><th>Key Rule / Equation</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Direct Cache</strong></td><td><code>TAG | INDEX (BLOCK|WORD)</code></td><td><code>Line = Block mod #Lines</code> · 1 comparator · no replacement policy</td></tr>
+            <tr><td><strong>Associative</strong></td><td><code>TAG | WORD</code> (CAM)</td><td>Parallel search across all lines; highest hit ratio, expensive hardware</td></tr>
+            <tr><td><strong>k-Way Set</strong></td><td><code>TAG | SET | WORD</code></td><td><code>Set = Block mod #Sets</code> · k comparators · <code>LRU / FIFO / LFU / Random</code></td></tr>
+            <tr><td><strong>CAM (A,K,M)</strong></td><td><code>A</code>=Arg, <code>K</code>=Mask, <code>M</code>=Match</td><td><code>x_j = A_j F_ij + A'_j F'_ij</code> (XNOR) · <code>M_i = Π_j (x_j + K'_j)</code></td></tr>
+            <tr><td><strong>Interleaving</strong></td><td>Per-bank <code>AR, DR</code></td><td>Low-order: <code>Bank = addr mod 2^m</code> (parallel streaming); High-order: contiguous</td></tr>
+            <tr><td><strong>Virtual Mem</strong></td><td><code>Page | Line → Block | Line</code></td><td><code>TLB</code> + Page Table; Repl: <code>FIFO</code> (Belady's anomaly), <code>OPT</code>, <code>LRU</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h3 class="block-label">Unit 7 — I/O Interface, DMA, IOP &amp; Multiprocessors <span>PROTOCOLS</span></h3>
+        <table>
+          <thead><tr><th>Subsystem</th><th>Registers &amp; Control Lines</th><th>Command &amp; Transfer Sequence</th></tr></thead>
+          <tbody>
+            <tr><td><strong>I/O Interface</strong></td><td><code>Data, Control, Status</code> (<code>CS,RS1,RS0</code>)</td><td>4 cmd types: Control, Status, Data Out, Data In. Isolated (<code>IN/OUT</code>) vs Memory-Mapped.</td></tr>
+            <tr><td><strong>Async Transfer</strong></td><td><code>UART TX/RX</code> shift regs</td><td>Idle=<code>1</code>, Start=<code>0</code>, Data, Stop=<code>1</code>. Handshake: <code>Data Valid ↔ Data Accepted</code> (or Ready).</td></tr>
+            <tr><td><strong>Programmed I/O</strong></td><td>Status Flag</td><td>CPU polls flag in busy-wait loop; transfers word-by-word through CPU.</td></tr>
+            <tr><td><strong>Interrupt I/O</strong></td><td><code>IEN, IST, INTACK</code></td><td>Interface raises IRQ → CPU finishes instr → <code>INTACK</code> → ISR transfers data.</td></tr>
+            <tr><td><strong>DMA Ctrl</strong></td><td><code>AR, WCR, CR, Data</code> (<code>BR/BG</code>)</td><td>CPU loads <code>AR, WC, RD/WR, GO</code> → <code>AR←AR+1, WC←WC−1</code> → interrupts once at <code>WC=0</code>.</td></tr>
+            <tr><td><strong>IOP / Channel</strong></td><td><code>Status Word</code> + Channel Prg (RAM)</td><td>CPU sends <code>Test I/O</code> → IOP writes Status → CPU sends <code>Start I/O</code> → IOP executes → Int.</td></tr>
+            <tr><td><strong>Bus Arbiter</strong></td><td><code>BREQ, CBRQ, BUSY, BPRN/O</code></td><td>Static: Serial Daisy (<code>PI→PO</code>), Parallel (<code>4×2 Enc + 2×4 Dec</code>). Dynamic: Slice, Poll, LRU, FIFO, Rot.</td></tr>
+            <tr><td><strong>MP Sync</strong></td><td><code>SEM</code> in shared RAM + <code>LOCK</code></td><td>Atomic <code>TSL</code>: <code>R←M[SEM], M[SEM]←1</code> (enter if <code>R=0</code>); release via <code>M[SEM]←0</code>.</td></tr>
+          </tbody>
+        </table>
+        <ul class="clean-list">
+          <li><b>DMA Transfer Modes</b>: <b>Burst</b> (continuous block, locks CPU out) · <b>Cycle Stealing</b> (1 word/cycle, DMA gets priority; use Write-Through cache) · <b>Transparent</b> (only while CPU is off the bus).</li>
+          <li><b>CPU Involvement Order</b>: Programmed I/O &gt; Interrupt I/O &gt; DMA &gt; IOP.</li>
+          <li><b>Multiprocessor Coupling</b>: Tightly coupled (shared memory + Mailbox + inter-processor interrupt) vs Loosely coupled (distributed memory + message passing).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sheet-footer">
+    <span>cao // units 01–07 // complete single-sheet reference</span>
+    <span>verified against syllabus.png &amp; unit 1–7 decks</span>
+  </footer>
+
+</main>
+
+<script>
+  // ── 7-SEGMENT SVG DIGIT RENDERER (MATCHES SCREENSHOT 2 ANALOG RED LEDs) ──
+  const SEG_MAP = {
+    '0':[1,1,1,1,1,1,0], '1':[0,1,1,0,0,0,0], '2':[1,1,0,1,1,0,1],
+    '3':[1,1,1,1,0,0,1], '4':[0,1,1,0,0,1,1], '5':[1,0,1,1,0,1,1],
+    '6':[1,0,1,1,1,1,1], '7':[1,1,1,0,0,0,0], '8':[1,1,1,1,1,1,1],
+    '9':[1,1,1,1,0,1,1]
+  };
+  // Segments: a(top), b(tr), c(br), d(bot), e(bl), f(tl), g(mid)
+  const SEG_POLYS = [
+    '2,1 9,1 8,2.6 3,2.6',        // a
+    '9.4,1.4 10.8,2.6 10.4,8.2 9,9.2 8.2,8 8.6,2.8', // b
+    '9,9.8 10.4,10.8 10,16.4 8.6,17.6 7.8,16.2 8.2,11', // c
+    '2.2,16.4 7.6,16.4 8.4,18 1.4,18', // d
+    '1.2,10.8 2.6,9.8 3.2,11 2.8,16.2 1.4,17.6 0.8,16.4', // e
+    '1.6,2.6 3,1.4 3.6,2.8 3.2,8 2.2,9.2 1,8.2', // f
+    '2.6,8.7 8.4,8.7 9,9.5 8.4,10.3 2.6,10.3 2,9.5' // g
+  ];
+
+  function make7Seg(twoDigits, height = 16) {
+    const w = Math.round(height * 1.38);
+    const chars = twoDigits.split('');
+    let svg = `<svg width="${w}" height="${height}" viewBox="0 0 26 19" aria-hidden="true">`;
+    chars.forEach((ch, idx) => {
+      const ox = idx * 13;
+      const mask = SEG_MAP[ch] || [0,0,0,0,0,0,0];
+      SEG_POLYS.forEach((pts, s) => {
+        const on = mask[s];
+        const shifted = pts.split(' ').map(p => {
+          const [x, y] = p.split(',').map(Number);
+          return `${(x + ox).toFixed(1)},${y}`;
+        }).join(' ');
+        svg += `<polygon points="${shifted}" fill="${on ? '#D44A3F' : 'rgba(212,74,63,0.16)'}" />`;
+      });
+    });
+    svg += '</svg>';
+    return svg;
+  }
+
+  document.querySelectorAll('[data-led]').forEach(el => {
+    el.innerHTML = make7Seg(el.dataset.led, 17);
+  });
+
+  const tocItems = [
+    ['01', 'FIVE DISTINCTIONS', '#sec-01'],
+    ['02', 'ALL REGISTERS U1–U7', '#sec-02'],
+    ['03', 'RTL / LOGIC / ALSU', '#sec-03'],
+    ['04', 'MRI / RRI / IOI', '#sec-04'],
+    ['05', 'TIMING / INT / FLAGS', '#sec-05'],
+    ['06', '14-BIT CONTROL WORDS', '#sec-06'],
+    ['07', 'PIPE / MEM / DMA / IOP', '#sec-07']
+  ];
+  const tocEl = document.getElementById('analog-toc');
+  tocItems.forEach(([num, label, href]) => {
+    const a = document.createElement('a');
+    a.className = 'analog-item';
+    a.href = href;
+    a.innerHTML = `${make7Seg(num, 15)}<span>${label}</span>`;
+    tocEl.appendChild(a);
+  });
+
+  // ── FOCUS FILTERS ──
+  const filterBtns = document.querySelectorAll('[data-filter]');
+  const catBlocks = document.querySelectorAll('[data-cat]');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+      if (f === 'all') {
+        document.body.classList.remove('focus-mode');
+        catBlocks.forEach(el => el.classList.remove('dimmed'));
+      } else {
+        document.body.classList.add('focus-mode');
+        catBlocks.forEach(el => {
+          const cats = el.dataset.cat.split(/\s+/);
+          el.classList.toggle('dimmed', !cats.includes(f));
+        });
+      }
+    });
+  });
+
+  // ── UNIT 3 16-BIT IR DECODER ──
+  const u3Instrs = [
+    { sym:'AND', type:'MRI', op:0, hexBase:0x0200, bus:'111 (M)', rtl:'T4:DR←M[AR] · T5:AC←AC∧DR, SC←0' },
+    { sym:'ADD', type:'MRI', op:1, hexBase:0x1200, bus:'111 (M)', rtl:'T4:DR←M[AR] · T5:AC←AC+DR, E←Cout, SC←0' },
+    { sym:'LDA', type:'MRI', op:2, hexBase:0x2200, bus:'111 (M)', rtl:'T4:DR←M[AR] · T5:AC←DR, SC←0' },
+    { sym:'STA', type:'MRI', op:3, hexBase:0x3200, bus:'100 (AC)', rtl:'T4:M[AR]←AC, SC←0' },
+    { sym:'BUN', type:'MRI', op:4, hexBase:0x4200, bus:'001 (AR)', rtl:'T4:PC←AR, SC←0' },
+    { sym:'BSA', type:'MRI', op:5, hexBase:0x5200, bus:'010 (PC)', rtl:'T4:M[AR]←PC, AR←AR+1 · T5:PC←AR, SC←0' },
+    { sym:'ISZ', type:'MRI', op:6, hexBase:0x6200, bus:'111 (M)', rtl:'T4:DR←M[AR] · T5:DR←DR+1 · T6:M[AR]←DR, skip?' },
+    { sym:'CLA', type:'RRI', hex:0x7800, bit:11, bus:'000 (None)', rtl:'rB11: AC←0, SC←0' },
+    { sym:'CLE', type:'RRI', hex:0x7400, bit:10, bus:'000 (None)', rtl:'rB10: E←0, SC←0' },
+    { sym:'CMA', type:'RRI', hex:0x7200, bit:9,  bus:'000 (None)', rtl:'rB9: AC←AC\', SC←0' },
+    { sym:'CME', type:'RRI', hex:0x7100, bit:8,  bus:'000 (None)', rtl:'rB8: E←E\', SC←0' },
+    { sym:'CIR', type:'RRI', hex:0x7080, bit:7,  bus:'000 (None)', rtl:'rB7: AC←shr AC, AC(15)←E, E←AC(0), SC←0' },
+    { sym:'CIL', type:'RRI', hex:0x7040, bit:6,  bus:'000 (None)', rtl:'rB6: AC←shl AC, AC(0)←E, E←AC(15), SC←0' },
+    { sym:'INC', type:'RRI', hex:0x7020, bit:5,  bus:'000 (None)', rtl:'rB5: AC←AC+1, SC←0' },
+    { sym:'SPA', type:'RRI', hex:0x7010, bit:4,  bus:'000 (None)', rtl:'rB4: if AC(15)=0 PC←PC+1, SC←0' },
+    { sym:'SNA', type:'RRI', hex:0x7008, bit:3,  bus:'000 (None)', rtl:'rB3: if AC(15)=1 PC←PC+1, SC←0' },
+    { sym:'SZA', type:'RRI', hex:0x7004, bit:2,  bus:'000 (None)', rtl:'rB2: if AC=0 PC←PC+1, SC←0' },
+    { sym:'SZE', type:'RRI', hex:0x7002, bit:1,  bus:'000 (None)', rtl:'rB1: if E=0 PC←PC+1, SC←0' },
+    { sym:'HLT', type:'RRI', hex:0x7001, bit:0,  bus:'000 (None)', rtl:'rB0: S←0, SC←0' },
+    { sym:'INP', type:'IOI', hex:0xF800, bit:11, bus:'000 (INPR)', rtl:'pB11: AC(0-7)←INPR, FGI←0, SC←0' },
+    { sym:'OUT', type:'IOI', hex:0xF400, bit:10, bus:'100 (AC)',   rtl:'pB10: OUTR←AC(0-7), FGO←0, SC←0' },
+    { sym:'SKI', type:'IOI', hex:0xF200, bit:9,  bus:'000 (None)', rtl:'pB9: if FGI=1 PC←PC+1, SC←0' },
+    { sym:'SKO', type:'IOI', hex:0xF100, bit:8,  bus:'000 (None)', rtl:'pB8: if FGO=1 PC←PC+1, SC←0' },
+    { sym:'ION', type:'IOI', hex:0xF080, bit:7,  bus:'000 (None)', rtl:'pB7: IEN←1, SC←0' },
+    { sym:'IOF', type:'IOI', hex:0xF040, bit:6,  bus:'000 (None)', rtl:'pB6: IEN←0, SC←0' }
+  ];
+
+  let activeU3Idx = 0;
+  let u3Indirect = false;
+  const u3ChipsEl = document.getElementById('u3-chips');
+  const u3IndBtn = document.getElementById('u3-ind-toggle');
+
+  u3Instrs.forEach((ins, idx) => {
+    const b = document.createElement('button');
+    b.className = 'hw-btn' + (idx === 0 ? ' active' : '');
+    b.textContent = ins.sym;
+    b.onclick = () => { activeU3Idx = idx; renderU3(); };
+    u3ChipsEl.appendChild(b);
+  });
+
+  u3IndBtn.onclick = () => { u3Indirect = !u3Indirect; renderU3(); };
+
+  function renderU3() {
+    const ins = u3Instrs[activeU3Idx];
+    Array.from(u3ChipsEl.children).forEach((c, i) => c.classList.toggle('active', i === activeU3Idx));
+
+    let word = 0, ctrl = '';
+    if (ins.type === 'MRI') {
+      u3IndBtn.disabled = false;
+      u3IndBtn.style.opacity = '1';
+      word = ins.hexBase | (u3Indirect ? 0x8000 : 0);
+      ctrl = `MRI · D${ins.op} · ${u3Indirect ? 'I=1 (T3:AR←M[AR])' : 'I=0 (Direct)'}`;
+      u3IndBtn.textContent = u3Indirect ? 'I = 1 (indirect)' : 'I = 0 (direct)';
+      u3IndBtn.classList.toggle('accent-on', u3Indirect);
+    } else if (ins.type === 'RRI') {
+      u3IndBtn.disabled = true; u3IndBtn.style.opacity = '0.45';
+      u3IndBtn.classList.remove('accent-on');
+      u3IndBtn.textContent = 'I = 0 (fixed)';
+      word = ins.hex;
+      ctrl = `RRI · r = D7·I'·T3 · B${ins.bit}`;
+    } else {
+      u3IndBtn.disabled = true; u3IndBtn.style.opacity = '0.45';
+      u3IndBtn.classList.remove('accent-on');
+      u3IndBtn.textContent = 'I = 1 (fixed)';
+      word = ins.hex;
+      ctrl = `IOI · p = D7·I·T3 · B${ins.bit}`;
+    }
+
+    const bitsEl = document.getElementById('u3-bits');
+    bitsEl.innerHTML = '';
+    for (let b = 15; b >= 0; b--) {
+      const bitVal = (word >> b) & 1;
+      const box = document.createElement('div');
+      box.className = 'bit-cell' + (bitVal ? ' on' : '');
+      box.innerHTML = `<span class="bidx">${b}</span>${bitVal}`;
+      bitsEl.appendChild(box);
+    }
+
+    document.getElementById('u3-hex').textContent = '0x' + word.toString(16).toUpperCase().padStart(4, '0');
+    document.getElementById('u3-ctrl').textContent = ctrl;
+    document.getElementById('u3-bus').textContent = ins.bus;
+    document.getElementById('u3-rtl').textContent = ins.rtl;
+  }
+  renderU3();
+
+  // ── UNIT 4 14-BIT CONTROL WORD PATCHBAY ──
+  const regOptsA = [
+    ['000','SELA: 000 (Input)'],['001','SELA: 001 (R1)'],['010','SELA: 010 (R2)'],
+    ['011','SELA: 011 (R3)'],['100','SELA: 100 (R4)'],['101','SELA: 101 (R5)'],
+    ['110','SELA: 110 (R6)'],['111','SELA: 111 (R7)']
+  ];
+  const regOptsB = regOptsA.map(([c,l]) => [c, l.replace('SELA','SELB')]);
+  const regOptsD = [
+    ['000','SELD: 000 (None/Out)'],['001','SELD: 001 (R1)'],['010','SELD: 010 (R2)'],
+    ['011','SELD: 011 (R3)'],['100','SELD: 100 (R4)'],['101','SELD: 101 (R5)'],
+    ['110','SELD: 110 (R6)'],['111','SELD: 111 (R7)']
+  ];
+  const oprOpts = [
+    ['00000','OPR: 00000 TSFA (A)'],['00001','OPR: 00001 INCA (A+1)'],
+    ['00010','OPR: 00010 ADD (A+B)'],['00101','OPR: 00101 SUB (A−B)'],
+    ['00110','OPR: 00110 DECA (A−1)'],['01000','OPR: 01000 AND (A∧B)'],
+    ['01010','OPR: 01010 OR (A∨B)'],['01100','OPR: 01100 XOR (A⊕B)'],
+    ['01110','OPR: 01110 COMA (A\')'],['10000','OPR: 10000 SHRA (shr A)'],
+    ['11000','OPR: 11000 SHLA (shl A)']
+  ];
+
+  const selA = document.getElementById('cw-sela');
+  const selB = document.getElementById('cw-selb');
+  const selD = document.getElementById('cw-seld');
+  const selO = document.getElementById('cw-opr');
+
+  function fillSel(el, opts) {
+    opts.forEach(([v, t]) => {
+      const o = document.createElement('option');
+      o.value = v; o.textContent = t;
+      el.appendChild(o);
+    });
+  }
+  fillSel(selA, regOptsA); fillSel(selB, regOptsB); fillSel(selD, regOptsD); fillSel(selO, oprOpts);
+
+  function regName(code, isDest) {
+    if (code === '000') return isDest ? 'Output' : 'Input';
+    return 'R' + parseInt(code, 2);
+  }
+
+  function updateCW() {
+    const a = selA.value, b = selB.value, d = selD.value, o = selO.value;
+    const binStr = `${a} ${b} ${d} ${o}`;
+    const num = parseInt(a + b + d + o, 2);
+    const ra = regName(a, false), rb = regName(b, false), rd = regName(d, true);
+
+    const exprMap = {
+      '00000': ra, '00001': `${ra} + 1`, '00010': `${ra} + ${rb}`,
+      '00101': `${ra} − ${rb}`, '00110': `${ra} − 1`, '01000': `${ra} ∧ ${rb}`,
+      '01010': `${ra} ∨ ${rb}`,
+      '01100': (a === b && a !== '000') ? `0 (${ra} ⊕ ${rb})` : `${ra} ⊕ ${rb}`,
+      '01110': `${ra}'`, '10000': `shr ${ra}`, '11000': `shl ${ra}`
+    };
+
+    document.getElementById('cw-bin').textContent = binStr;
+    document.getElementById('cw-hex').textContent = '0x' + num.toString(16).toUpperCase().padStart(4,'0') + ' · ' + num.toString(8).padStart(5,'0') + '₈';
+    document.getElementById('cw-rtl').textContent = `${rd} ← ${exprMap[o]}`;
+  }
+
+  [selA, selB, selD, selO].forEach(el => el.addEventListener('change', updateCW));
+
+  document.querySelectorAll('#cw-presets .hw-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [a, b, d, o] = btn.dataset.p.split(',');
+      selA.value = a; selB.value = b; selD.value = d; selO.value = o;
+      document.querySelectorAll('#cw-presets .hw-btn').forEach(x => x.classList.toggle('active', x === btn));
+      updateCW();
+    });
+  });
+
+  selA.value = '010'; selB.value = '011'; selD.value = '001'; selO.value = '00101';
+  document.querySelector('#cw-presets .hw-btn').classList.add('active');
+  updateCW();
+
+  // ── DRIFTING 3D WIREFRAME MESHES (SPHERES, CONES, TORUS, OCTAHEDRON, CUBE) ──
+  (() => {
+    const canvas = document.getElementById('bg-meshes');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function buildSphere(r, lat = 9, lon = 14) {
+      const verts = [], edges = [];
+      for (let i = 0; i <= lat; i++) {
+        const theta = (i / lat) * Math.PI;
+        for (let j = 0; j < lon; j++) {
+          const phi = (j / lon) * Math.PI * 2;
+          verts.push([
+            r * Math.sin(theta) * Math.cos(phi),
+            r * Math.cos(theta),
+            r * Math.sin(theta) * Math.sin(phi)
+          ]);
+        }
+      }
+      for (let i = 0; i <= lat; i++) {
+        for (let j = 0; j < lon; j++) {
+          const curr = i * lon + j;
+          const nextLon = i * lon + ((j + 1) % lon);
+          edges.push([curr, nextLon]);
+          if (i < lat) edges.push([curr, (i + 1) * lon + j]);
+        }
+      }
+      return { verts, edges };
+    }
+
+    function buildCone(r, h, segs = 14, rings = 3) {
+      const verts = [[0, -h * 0.55, 0]], edges = [];
+      for (let k = 1; k <= rings; k++) {
+        const t = k / rings;
+        const rk = r * t;
+        const yk = -h * 0.55 + h * t;
+        for (let i = 0; i < segs; i++) {
+          const a = (i / segs) * Math.PI * 2;
+          verts.push([rk * Math.cos(a), yk, rk * Math.sin(a)]);
+        }
+      }
+      for (let k = 0; k < rings; k++) {
+        const base = 1 + k * segs;
+        for (let i = 0; i < segs; i++) {
+          const c = base + i;
+          const n = base + ((i + 1) % segs);
+          edges.push([c, n]);
+          if (k === 0) edges.push([0, c]);
+          else edges.push([base - segs + i, c]);
+        }
+      }
+      return { verts, edges };
+    }
+
+    function buildTorus(R, r, segs = 16, tube = 8) {
+      const verts = [], edges = [];
+      for (let i = 0; i < segs; i++) {
+        const u = (i / segs) * Math.PI * 2;
+        for (let j = 0; j < tube; j++) {
+          const v = (j / tube) * Math.PI * 2;
+          verts.push([
+            (R + r * Math.cos(v)) * Math.cos(u),
+            r * Math.sin(v),
+            (R + r * Math.cos(v)) * Math.sin(u)
+          ]);
+        }
+      }
+      for (let i = 0; i < segs; i++) {
+        const ni = (i + 1) % segs;
+        for (let j = 0; j < tube; j++) {
+          const nj = (j + 1) % tube;
+          edges.push([i * tube + j, ni * tube + j]);
+          edges.push([i * tube + j, i * tube + nj]);
+        }
+      }
+      return { verts, edges };
+    }
+
+    function buildOctahedron(r) {
+      const verts = [[0,-r,0],[r,0,0],[0,0,r],[-r,0,0],[0,0,-r],[0,r,0]];
+      const edges = [
+        [0,1],[0,2],[0,3],[0,4],
+        [5,1],[5,2],[5,3],[5,4],
+        [1,2],[2,3],[3,4],[4,1]
+      ];
+      return { verts, edges };
+    }
+
+    function buildCube(s) {
+      const h = s * 0.5;
+      const verts = [
+        [-h,-h,-h],[h,-h,-h],[h,h,-h],[-h,h,-h],
+        [-h,-h,h],[h,-h,h],[h,h,h],[-h,h,h]
+      ];
+      const edges = [
+        [0,1],[1,2],[2,3],[3,0],
+        [4,5],[5,6],[6,7],[7,4],
+        [0,4],[1,5],[2,6],[3,7]
+      ];
+      return { verts, edges };
+    }
+
+    const actors = [
+      { mesh: buildSphere(140, 9, 14),    x: 0.16, y: 0.24, vx:  0.012, vy:  0.008, rx: 0.2, ry: 0.4, rz: 0.1, drx: 0.0022, dry: 0.0030, drz: 0.0011, lw: 1.1 },
+      { mesh: buildCone(125, 220, 14, 3), x: 0.82, y: 0.22, vx: -0.010, vy:  0.011, rx: 0.5, ry: 0.1, rz: 0.3, drx: 0.0018, dry:-0.0026, drz: 0.0015, lw: 1.2 },
+      { mesh: buildTorus(110, 38, 16, 8), x: 0.52, y: 0.56, vx:  0.009, vy: -0.009, rx: 0.8, ry: 0.3, rz: 0.2, drx:-0.0020, dry: 0.0024, drz: 0.0014, lw: 1.0 },
+      { mesh: buildSphere(105, 8, 12),    x: 0.20, y: 0.80, vx:  0.013, vy: -0.007, rx: 0.1, ry: 0.9, rz: 0.4, drx: 0.0025, dry:-0.0020, drz: 0.0012, lw: 1.05 },
+      { mesh: buildCone(95, 185, 12, 3),  x: 0.80, y: 0.78, vx: -0.011, vy: -0.010, rx: 1.1, ry: 0.4, rz: 0.2, drx:-0.0017, dry: 0.0028, drz:-0.0013, lw: 1.15 },
+      { mesh: buildOctahedron(115),       x: 0.46, y: 0.16, vx: -0.008, vy:  0.012, rx: 0.3, ry: 0.7, rz: 0.5, drx: 0.0026, dry: 0.0019, drz:-0.0018, lw: 1.2 },
+      { mesh: buildCube(145),             x: 0.64, y: 0.88, vx:  0.007, vy: -0.011, rx: 0.4, ry: 0.6, rz: 0.1, drx:-0.0019, dry:-0.0022, drz: 0.0016, lw: 1.15 }
+    ];
+
+    let W = 0, H = 0, dpr = 1, rafId = 0;
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function project(v, rx, ry, rz, cx, cy) {
+      let [x, y, z] = v;
+      // Rotate X
+      let c = Math.cos(rx), s = Math.sin(rx);
+      let y1 = y * c - z * s, z1 = y * s + z * c;
+      y = y1; z = z1;
+      // Rotate Y
+      c = Math.cos(ry); s = Math.sin(ry);
+      let x1 = x * c + z * s, z2 = -x * s + z * c;
+      x = x1; z = z2;
+      // Rotate Z
+      c = Math.cos(rz); s = Math.sin(rz);
+      let x2 = x * c - y * s, y2 = x * s + y * c;
+      x = x2; y = y2;
+
+      const fov = 620;
+      const scale = fov / (fov + z + 260);
+      return [cx + x * scale, cy + y * scale];
+    }
+
+    function drawFrame(animate) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.strokeStyle = '#6A6E76';
+      for (const a of actors) {
+        if (animate) {
+          a.x += a.vx * 0.0012;
+          a.y += a.vy * 0.0012;
+          if (a.x < -0.08) a.x = 1.08;
+          if (a.x > 1.08)  a.x = -0.08;
+          if (a.y < -0.08) a.y = 1.08;
+          if (a.y > 1.08)  a.y = -0.08;
+          a.rx += a.drx; a.ry += a.dry; a.rz += a.drz;
+        }
+        const cx = a.x * W;
+        const cy = a.y * H;
+        const pts = a.mesh.verts.map(v => project(v, a.rx, a.ry, a.rz, cx, cy));
+        ctx.lineWidth = a.lw;
+        ctx.beginPath();
+        for (const [i, j] of a.mesh.edges) {
+          ctx.moveTo(pts[i][0], pts[i][1]);
+          ctx.lineTo(pts[j][0], pts[j][1]);
+        }
+        ctx.stroke();
+      }
+    }
+
+    function loop() {
+      drawFrame(true);
+      rafId = requestAnimationFrame(loop);
+    }
+
+    if (reduceMotion) {
+      drawFrame(false);
+    } else {
+      rafId = requestAnimationFrame(loop);
+    }
+
+    window.addEventListener('pagehide', () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+    });
+  })();
+
+  // ── CLICK-TO-TOGGLE ABBREVIATIONS (UNITS 1–7) ──
+  (() => {
+    const ABBR_MAP = {
+      // Unit 1 & 2
+      'CAO': 'Computer Architecture & Organization',
+      'MSB': 'Most Significant Bit',
+      'LSB': 'Least Significant Bit',
+      'RTL': 'Register Transfer Language',
+      'ALSU': 'Arithmetic Logic Shift Unit',
+      'ALU': 'Arithmetic Logic Unit',
+      'MUX': 'Multiplexer',
+      'DEMUX': 'Demultiplexer',
+      'MAR': 'Memory Address Register',
+      'shl': 'Logical Shift Left',
+      'shr': 'Logical Shift Right',
+      'cil': 'Circular Shift Left',
+      'cir': 'Circular Shift Right',
+      'ashl': 'Arithmetic Shift Left',
+      'ashr': 'Arithmetic Shift Right',
+      'LD': 'Load Control Input',
+      'INR': 'Increment Control Input',
+      'CLR': 'Clear Control Input',
+      'DCR': 'Decrement Control Input',
+
+      // Unit 3 Basic Computer Registers, Flags & Buses
+      'PC': 'Program Counter',
+      'AR': 'Address Register',
+      'DR': 'Data Register',
+      'AC': 'Accumulator',
+      'IR': 'Instruction Register',
+      'TR': 'Temporary Register',
+      'INPR': 'Input Register',
+      'OUTR': 'Output Register',
+      'SC': 'Sequence Counter',
+      'IEN': 'Interrupt Enable Flip-Flop',
+      'FGI': 'Input Flag Flip-Flop',
+      'FGO': 'Output Flag Flip-Flop',
+      'MRI': 'Memory-Reference Instruction',
+      'RRI': 'Register-Reference Instruction',
+      'IOI': 'Input-Output Instruction',
+      'EA': 'Effective Address',
+
+      // Unit 3 Instructions (MRI / RRI / IOI)
+      'AND': 'Logical AND Memory Word to AC',
+      'ADD': 'Add Memory Word to AC',
+      'LDA': 'Load Memory Word to AC',
+      'STA': 'Store AC into Memory',
+      'BUN': 'Branch Unconditionally',
+      'BSA': 'Branch and Save Return Address',
+      'ISZ': 'Increment and Skip if Zero',
+      'CLA': 'Clear Accumulator (AC ← 0)',
+      'CLE': 'Clear Extended Carry (E ← 0)',
+      'CMA': 'Complement Accumulator',
+      'CME': 'Complement Extended Carry E',
+      'CIR': 'Circulate Right AC and E',
+      'CIL': 'Circulate Left AC and E',
+      'INC': 'Increment Accumulator',
+      'SPA': 'Skip Next Instruction if AC Positive',
+      'SNA': 'Skip Next Instruction if AC Negative',
+      'SZA': 'Skip Next Instruction if AC Zero',
+      'SZE': 'Skip Next Instruction if E Zero',
+      'HLT': 'Halt Computer (S ← 0)',
+      'INP': 'Input Character from INPR to AC',
+      'OUT': 'Output Character from AC to OUTR',
+      'SKI': 'Skip on Input Flag (FGI = 1)',
+      'SKO': 'Skip on Output Flag (FGO = 1)',
+      'ION': 'Interrupt On (IEN ← 1)',
+      'IOF': 'Interrupt Off (IEN ← 0)',
+
+      // Unit 4 CPU, Control Words, Stack, Addressing & Branches
+      'CPU': 'Central Processing Unit',
+      'SELA': 'MUX A Source Register Select (3-bit)',
+      'SELB': 'MUX B Source Register Select (3-bit)',
+      'SELD': 'Decoder Destination Register Select (3-bit)',
+      'OPR': 'ALU Operation Select Field (5-bit)',
+      'TSFA': 'Transfer A',
+      'INCA': 'Increment A',
+      'SUB': 'Subtract (A − B)',
+      'DECA': 'Decrement A',
+      'XOR': 'Exclusive OR',
+      'COMA': 'Complement A',
+      'SHRA': 'Shift Right A',
+      'SHLA': 'Shift Left A',
+      'SP': 'Stack Pointer',
+      'XR': 'Index Register',
+      'BR': 'Base Register',
+      'PSW': 'Program Status Word',
+      'FULL': 'Stack Full Flip-Flop',
+      'EMTY': 'Stack Empty Flip-Flop',
+      'TOS': 'Top of Stack',
+      'RPN': 'Reverse Polish Notation (Postfix)',
+      'PUSH': 'Push Item onto Stack',
+      'POP': 'Pop Item from Stack',
+      'CALL': 'Subroutine Call',
+      'RET': 'Return from Subroutine',
+      'ADR': 'Instruction Address Field',
+      'NBR': 'Immediate Operand Number',
+      'MOV': 'Move Data',
+      'XCH': 'Exchange Two Locations',
+      'ST': 'Store to Memory',
+      'ADDC': 'Add with Carry',
+      'SUBB': 'Subtract with Borrow',
+      'NEG': '2\'s Complement Negate',
+      'CLRC': 'Clear Carry Flag',
+      'SETC': 'Set Carry Flag',
+      'COMC': 'Complement Carry Flag',
+      'EI': 'Enable Interrupts',
+      'DI': 'Disable Interrupts',
+      'SHR': 'Logical Shift Right',
+      'SHL': 'Logical Shift Left',
+      'ROR': 'Rotate Right',
+      'ROL': 'Rotate Left',
+      'RORC': 'Rotate Right through Carry',
+      'ROLC': 'Rotate Left through Carry',
+      'JMP': 'Unconditional Jump',
+      'SKP': 'Skip Next Instruction',
+      'CMP': 'Compare (Subtract & Set Flags)',
+      'TEST': 'Logical Test (AND & Set Flags)',
+      'BZ': 'Branch if Zero (Z = 1)',
+      'BNZ': 'Branch if Not Zero (Z = 0)',
+      'BC': 'Branch if Carry (C = 1)',
+      'BNC': 'Branch if No Carry (C = 0)',
+      'BP': 'Branch if Positive / Plus (S = 0)',
+      'BM': 'Branch if Minus / Negative (S = 1)',
+      'BV': 'Branch if Overflow (V = 1)',
+      'BNV': 'Branch if No Overflow (V = 0)',
+      'BHI': 'Branch if Higher Unsigned (C=1, Z=0)',
+      'BGT': 'Branch if Greater Than Signed',
+      'BGE': 'Branch if Greater or Equal Signed',
+      'SVC': 'Supervisor Call (Software Interrupt)',
+      'NMI': 'Non-Maskable Interrupt',
+      'ISR': 'Interrupt Service Routine',
+      'RISC': 'Reduced Instruction Set Computer',
+      'CISC': 'Complex Instruction Set Computer',
+      'CPI': 'Cycles Per Instruction',
+
+      // Unit 5 Pipelining & Booth
+      'QR': 'Multiplier Register (Booth)',
+      'FI': 'Fetch Instruction Stage',
+      'DA': 'Decode & Effective Address Stage',
+      'FO': 'Fetch Operand Stage',
+      'EX': 'Execute Stage',
+      'IF': 'Instruction Fetch Stage',
+      'ID': 'Instruction Decode Stage',
+      'MEM': 'Memory Access Stage',
+      'WB': 'Write Back Stage',
+      'NOP': 'No-Operation',
+      'RAW': 'Read-After-Write (True Dependency)',
+      'WAR': 'Write-After-Read (Anti-Dependency)',
+      'WAW': 'Write-After-Write (Output Dependency)',
+      'BTB': 'Branch Target Buffer',
+      'FIFO': 'First-In First-Out',
+      'FP': 'Floating Point',
+
+      // Unit 6 Memory Unit
+      'RAM': 'Random Access Memory',
+      'ROM': 'Read-Only Memory',
+      'CAM': 'Content Addressable Memory (Associative)',
+      'TLB': 'Translation Lookaside Buffer',
+      'PTBR': 'Page Table Base Register',
+      'MMU': 'Memory Management Unit',
+      'LRU': 'Least Recently Used',
+      'LFU': 'Least Frequently Used',
+      'OPT': 'Optimal Page Replacement',
+      'XNOR': 'Exclusive NOR (Equality Check)',
+
+      // Unit 7 I/O, DMA, IOP & Multiprocessors
+      'DMA': 'Direct Memory Access',
+      'WCR': 'Word Count Register',
+      'WC': 'Word Count',
+      'CR': 'Control Register (DMA)',
+      'IOP': 'Input-Output Processor',
+      'UART': 'Universal Asynchronous Receiver-Transmitter',
+      'TX': 'Transmitter',
+      'RX': 'Receiver',
+      'CS': 'Chip Select',
+      'DS': 'DMA Select',
+      'RS': 'Register Select',
+      'RS0': 'Register Select Bit 0',
+      'RS1': 'Register Select Bit 1',
+      'BG': 'Bus Grant',
+      'PI': 'Priority In (Daisy Chain)',
+      'PO': 'Priority Out (Daisy Chain)',
+      'VAD': 'Vector Address',
+      'IST': 'Interrupt Status Bit',
+      'INTACK': 'Interrupt Acknowledge',
+      'IRQ': 'Interrupt Request',
+      'BREQ': 'Bus Request (Multibus)',
+      'CBRQ': 'Common Bus Request',
+      'BUSY': 'Bus Busy Line',
+      'BPRN': 'Bus Priority In',
+      'BPRO': 'Bus Priority Out',
+      'TSL': 'Test-and-Set Lock Instruction',
+      'SEM': 'Semaphore Memory Location',
+      'LOCK': 'Hardware Bus Lock Signal',
+      'MP': 'Multiprocessor',
+      'ISA': 'Instruction Set Architecture'
+    };
+
+    function resolveFull(abbr, el) {
+      if (abbr === 'BR') {
+        const sec = el.closest('section')?.id || '';
+        const ctx = (el.closest('tr, li, p')?.textContent || '');
+        if (sec === 'sec-07' && /Booth/i.test(ctx)) return 'Multiplicand Buffer Register (Booth)';
+        if (sec === 'sec-07' && /DMA|BG/i.test(ctx)) return 'Bus Request Signal';
+        if (/JMP|SKP|Branch/i.test(ctx)) return 'Branch Instruction';
+        return 'Base Register';
+      }
+      if (abbr === 'OR') {
+        const ctx = (el.closest('tr, li, p')?.textContent || '');
+        return /Logic|OPR|∨/i.test(ctx) ? 'Logical OR' : 'OR';
+      }
+      return ABBR_MAP[abbr] || abbr;
+    }
+
+    const keys = Object.keys(ABBR_MAP).sort((a, b) => b.length - a.length);
+    const escaped = keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const pattern = `(?<![A-Za-z0-9_])(${escaped.join('|')})(?![A-Za-z0-9_])`;
+    const rxTest = new RegExp(pattern);
+    const rx = new RegExp(pattern, 'g');
+
+    const root = document.querySelector('main.sheet');
+    if (!root) return;
+
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const p = node.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        if (p.closest('.hw-unit, .analog-strip, .outline-mark, .hero-eyebrow, .hero-headline, .sec-title, .sec-meta, .block-label, .tile-num, .abbr-tok, th, script, style, select, button, svg')) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return rxTest.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    const allToks = [];
+    nodes.forEach(node => {
+      const text = node.nodeValue;
+      rx.lastIndex = 0;
+      let last = 0;
+      const frag = document.createDocumentFragment();
+      let m;
+      while ((m = rx.exec(text)) !== null) {
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        const abbr = m[1];
+        const span = document.createElement('span');
+        span.className = 'abbr-tok';
+        span.textContent = abbr;
+        span.dataset.abbr = abbr;
+        span.dataset.expanded = '0';
+        span.setAttribute('role', 'button');
+        span.setAttribute('tabindex', '0');
+        frag.appendChild(span);
+        allToks.push(span);
+        last = m.index + abbr.length;
+      }
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+
+    allToks.forEach(span => {
+      const full = resolveFull(span.dataset.abbr, span);
+      span.dataset.full = full;
+      span.title = `Click to expand: ${full}`;
+    });
+
+    function setTokenState(span, expand) {
+      span.dataset.expanded = expand ? '1' : '0';
+      span.classList.toggle('expanded', expand);
+      span.textContent = expand ? `${span.dataset.full} (${span.dataset.abbr})` : span.dataset.abbr;
+      span.title = expand ? `Click to collapse to ${span.dataset.abbr}` : `Click to expand: ${span.dataset.full}`;
+    }
+
+    root.addEventListener('click', e => {
+      const tok = e.target.closest('.abbr-tok');
+      if (!tok) return;
+      e.stopPropagation();
+      setTokenState(tok, tok.dataset.expanded !== '1');
+    });
+
+    root.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const tok = e.target.closest('.abbr-tok');
+      if (!tok) return;
+      e.preventDefault();
+      setTokenState(tok, tok.dataset.expanded !== '1');
+    });
+
+    const toggleAllBtn = document.getElementById('toggle-all-abbr');
+    let allExpanded = false;
+    if (toggleAllBtn) {
+      toggleAllBtn.addEventListener('click', () => {
+        allExpanded = !allExpanded;
+        allToks.forEach(tok => setTokenState(tok, allExpanded));
+        toggleAllBtn.classList.toggle('active', allExpanded);
+        toggleAllBtn.textContent = allExpanded ? 'collapse abbrs' : 'expand abbrs';
+      });
+    }
+  })();
+</script>
+</body>
+</html>

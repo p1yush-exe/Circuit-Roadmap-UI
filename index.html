@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAO Quiz-2 Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f1; --surface:#ffffff; --surface-2:#f0eee8; --surface-3:#e7e4db;
+  --ink:#1c1b18; --ink-2:#55524a; --ink-3:#8a867b; --line:#e2ded3;
+  --accent:#2f5bd3; --accent-ink:#ffffff; --accent-soft:#e6ecfb;
+  --good:#1f7a4d; --good-soft:#e3f3ea; --bad:#b4372f; --bad-soft:#f9e6e4;
+  --star:#c98a06; --star-soft:#fbf1d9;
+  --u4:#2f5bd3; --u5:#7a4bc4; --u6:#0f8a7e; --u7:#c0632a;
+  --shadow:0 1px 2px rgba(20,18,12,.05),0 8px 28px rgba(20,18,12,.07);
+  --radius:14px; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121316; --surface:#1a1c20; --surface-2:#22252a; --surface-3:#2b2f35;
+    --ink:#ecebe6; --ink-2:#b4b1a8; --ink-3:#7f7c74; --line:#2e3137;
+    --accent:#7b9cff; --accent-ink:#0e1220; --accent-soft:#1f2a44;
+    --good:#5fcf95; --good-soft:#163024; --bad:#ff8a80; --bad-soft:#3a1d1b;
+    --star:#f2b632; --star-soft:#352a12;
+    --u4:#7b9cff; --u5:#b593ff; --u6:#4fd1c2; --u7:#f2a36b;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121316; --surface:#1a1c20; --surface-2:#22252a; --surface-3:#2b2f35;
+  --ink:#ecebe6; --ink-2:#b4b1a8; --ink-3:#7f7c74; --line:#2e3137;
+  --accent:#7b9cff; --accent-ink:#0e1220; --accent-soft:#1f2a44;
+  --good:#5fcf95; --good-soft:#163024; --bad:#ff8a80; --bad-soft:#3a1d1b;
+  --star:#f2b632; --star-soft:#352a12;
+  --u4:#7b9cff; --u5:#b593ff; --u6:#4fd1c2; --u7:#f2a36b;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+code,.mono{font-family:var(--mono);font-size:.88em}
+a{color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
+.brand{font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand-dot{width:10px;height:10px;border-radius:3px;background:var(--accent)}
+.jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.jump::-webkit-scrollbar{display:none}
+.jump a{white-space:nowrap;text-decoration:none;color:var(--ink-2);font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.jump a:hover{color:var(--ink);border-color:var(--ink-3)}
+.jump a.quiz-link{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.icon-btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;width:36px;height:36px;display:grid;place-items:center;flex:none}
+.icon-btn:hover{border-color:var(--ink-3)}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 80px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:end;margin-bottom:28px}
+.hero h1{font-size:clamp(28px,4.2vw,42px);line-height:1.1;letter-spacing:-.025em;margin:0 0 10px}
+.hero p{margin:0;color:var(--ink-2);max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--ink-3)}
+.section-label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:36px 0 12px;display:flex;align-items:center;gap:10px}
+.section-label::after{content:"";height:1px;background:var(--line);flex:1}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip-btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink-2)}
+.chip-btn:hover{color:var(--ink);border-color:var(--ink-3)}
+
+/* ---------- roadmap (roadmap.sh style) ---------- */
+:root{--rm-line:#2b78e4;--rm-node:#fdff00;--rm-node-h:#f5f500;--rm-sub:#ffe599;--rm-sub-h:#ffd966;--rm-done:#d4d4d4;--rm-edge:#000;--rm-title:#ffffff;--hand:"Balsamiq Sans","Comic Sans MS",Inter,system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--rm-line:#4c8eea;--rm-title:#1a1c20;--rm-done:#8d8d8d}}
+:root[data-theme="dark"]{--rm-line:#4c8eea;--rm-title:#1a1c20;--rm-done:#8d8d8d}
+.rm-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.rm-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+.rm-legend span{display:inline-flex;align-items:center;gap:7px}
+.rm-legend i{width:22px;height:14px;border:1.5px solid #000;border-radius:3px;display:inline-block}
+.rm-legend .lg-node{background:var(--rm-node)} .rm-legend .lg-sub{background:var(--rm-sub)} .rm-legend .lg-done{background:var(--rm-done);position:relative}
+.rm-legend .lg-done::after{content:"";position:absolute;left:2px;right:2px;top:5px;height:1.5px;background:#000}
+.rm-prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.rm-prog .bar{width:140px;height:8px;border-radius:999px;background:var(--surface-3);overflow:hidden}
+.rm-prog .bar i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+
+.rm-unit{position:relative;padding:34px 0 10px;scroll-margin-top:64px}
+.rm-svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+.rm-svg .spine{stroke:var(--rm-line);stroke-width:4;fill:none;stroke-linecap:round}
+.rm-svg .twig{stroke:var(--rm-line);stroke-width:2.4;fill:none;stroke-dasharray:.1 7;stroke-linecap:round}
+.rm-title{position:relative;z-index:1;display:block;width:fit-content;max-width:min(560px,100%);margin:0 auto 40px;text-align:center;background:var(--rm-title);color:var(--ink);border:2.5px solid var(--ink);border-radius:8px;padding:12px 26px;font:700 clamp(21px,3vw,30px)/1.2 var(--hand);letter-spacing:-.01em}
+.rm-title small{display:block;margin-top:4px;font:400 13px/1.4 Inter,system-ui,sans-serif;color:var(--ink-3);letter-spacing:0}
+.rm-row{position:relative;z-index:1;display:grid;grid-template-columns:1fr minmax(210px,290px) 1fr;column-gap:72px;align-items:center;margin-bottom:34px}
+.rm-col{display:flex;flex-direction:column;gap:9px;min-width:0}
+.rm-col.l{align-items:flex-end} .rm-col.r{align-items:flex-start}
+.rm-node,.rm-sub,.rm-end{font-family:var(--hand);color:#000;border:2px solid var(--rm-edge);border-radius:6px;cursor:pointer;position:relative;transition:transform .12s,box-shadow .12s,background .12s}
+.rm-node{width:100%;background:var(--rm-node);padding:12px 16px;font-size:17px;line-height:1.25;text-align:center}
+.rm-node:hover{background:var(--rm-node-h);transform:translateY(-2px);box-shadow:0 3px 0 var(--rm-edge)}
+.rm-node .nid{display:block;font-size:12px;opacity:.55;margin-bottom:2px}
+.rm-sub{background:var(--rm-sub);padding:6px 12px;font-size:14px;line-height:1.3;max-width:260px;text-align:left}
+.rm-sub:hover{background:var(--rm-sub-h);transform:translateY(-1px)}
+.rm-badge{position:absolute;top:-11px;right:-10px;background:#fff;border:1.5px solid #000;border-radius:999px;font:600 11px/1.5 Inter,system-ui,sans-serif;padding:0 7px;color:#000;text-decoration:none}
+.rm-badge.good{background:#b9efc9}
+.rm-badge:empty{display:none}
+.rm-check{position:absolute;top:-11px;left:-11px;width:22px;height:22px;border-radius:50%;background:#1f9d55;color:#fff;border:2px solid #000;display:none;place-items:center}
+.rm-check svg{width:12px;height:12px}
+.rm-row.done .rm-node{background:var(--rm-done);text-decoration:line-through}
+.rm-row.done .rm-check{display:grid}
+.rm-row.done .rm-sub{background:var(--rm-done);text-decoration:line-through}
+.rm-end{display:block;margin:0 auto;background:var(--rm-line);color:#fff;padding:10px 20px;font-size:15px;position:relative;z-index:1}
+.rm-end:hover{transform:translateY(-2px);box-shadow:0 3px 0 var(--rm-edge)}
+.rm-node:focus-visible,.rm-sub:focus-visible,.rm-end:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* ---------- drawer ---------- */
+.dr-back{position:fixed;inset:0;background:rgba(10,10,10,.42);z-index:49;opacity:0;pointer-events:none;transition:opacity .2s}
+.dr-back.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(700px,100%);background:var(--surface);z-index:50;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.18);transform:translateX(102%);transition:transform .26s cubic-bezier(.2,.8,.2,1),visibility .26s;visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.dr-head{padding:16px 24px 14px;border-bottom:1px solid var(--line)}
+.dr-top{display:flex;align-items:center;gap:10px}
+.dr-unit{font-size:12.5px;color:var(--ink-3);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr-head h2{margin:10px 0 12px;font:700 26px/1.2 var(--hand);letter-spacing:-.01em}
+.dr-actions{gap:8px}
+.btn.is-done{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.dr-body{flex:1;overflow-y:auto;padding:4px 24px 28px!important;border-top:0!important;overscroll-behavior:contain;position:relative}
+.dr-foot{display:flex;justify-content:space-between;gap:10px;padding:12px 24px;border-top:1px solid var(--line);background:var(--bg)}
+.dr-foot .btn{max-width:48%;overflow:hidden}
+.dr-foot .btn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{background:color-mix(in srgb,var(--rm-node) 55%,transparent)}100%{background:transparent}}
+body.lock{overflow:hidden}
+
+@media (max-width:760px){
+  .rm-row{grid-template-columns:1fr;row-gap:10px;margin-bottom:30px}
+  .rm-node{order:-1;max-width:340px;margin:0 auto}
+  .rm-col,.rm-col.l,.rm-col.r{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center}
+  .rm-col:empty{display:none}
+  .rm-sub{font-size:13px}
+  .rm-prog .bar{width:90px}
+  .dr-head,.dr-foot{padding-left:16px;padding-right:16px}
+  .dr-body{padding:4px 16px 24px!important}
+  .dr-head h2{font-size:22px}
+}
+.sheet{padding:4px 18px 18px;border-top:1px dashed var(--line)}
+.sheet p,.sheet li{color:var(--ink)}
+.sheet h4{margin:18px 0 6px;font-size:14px;letter-spacing:-.005em;color:var(--uc)}
+.sheet ul,.sheet ol{padding-left:20px;margin:6px 0}
+.sheet li{margin:3px 0}
+.sheet table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px;display:block;overflow-x:auto}
+.sheet th,.sheet td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+.sheet th{background:var(--surface-2);font-weight:600}
+.sheet .formula{background:var(--surface-2);border-left:3px solid var(--uc);padding:10px 12px;border-radius:0 8px 8px 0;margin:10px 0;font-family:var(--mono);font-size:13px;line-height:1.7;overflow-x:auto}
+.sheet .tip{background:var(--star-soft);border:1px solid color-mix(in srgb,var(--star) 30%,transparent);padding:9px 12px;border-radius:8px;margin:10px 0;font-size:13.5px}
+.sheet .tip::before{content:"Exam tip · ";font-weight:600;color:var(--star)}
+.sheet .muted{color:var(--ink-3);font-size:13px}
+.sheet-actions{display:flex;justify-content:flex-end;margin-top:14px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;font-weight:550;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--ink-3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ---------- quiz window ---------- */
+.window{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:70px}
+.win-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.lights{display:flex;gap:7px}
+.lights i{width:12px;height:12px;border-radius:50%;display:block}
+.lights i:nth-child(1){background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+.win-title{flex:1;text-align:center;font-size:13px;color:var(--ink-2);font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win-body{display:grid;grid-template-columns:290px 1fr;min-height:620px}
+.win-side{border-right:1px solid var(--line);background:var(--bg);padding:10px;overflow-y:auto;max-height:760px}
+.side-group{margin-bottom:10px}
+.side-h{font-size:11px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding:8px 8px 4px;display:flex;justify-content:space-between;align-items:center}
+.side-item{width:100%;text-align:left;border:0;background:transparent;border-radius:8px;padding:7px 8px;display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--ink-2)}
+.side-item:hover{background:var(--surface-2);color:var(--ink)}
+.side-item.active{background:var(--accent-soft);color:var(--ink);font-weight:600}
+.side-item .t-id{font-size:11px}
+.side-item .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-item .sc{font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.side-item .sc.good{color:var(--good)}
+.side-item.special{font-weight:550;color:var(--ink)}
+.badge{font-size:11px;background:var(--star-soft);color:var(--star);padding:1px 7px;border-radius:999px;font-weight:600}
+.side-select{display:none}
+.win-main{padding:28px clamp(16px,4vw,44px);overflow:hidden;min-width:0}
+
+.qs-start h2{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}
+.qs-start .sub{color:var(--ink-3);margin:0 0 20px}
+.meta-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.meta{background:var(--surface-2);border-radius:10px;padding:10px 14px;min-width:110px}
+.meta b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.meta span{font-size:12px;color:var(--ink-3)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--ink-2);background:var(--surface)}
+.hint{font-size:12.5px;color:var(--ink-3);margin-top:18px}
+
+.q-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.q-count{font-family:var(--mono);font-size:13px;color:var(--ink-2);white-space:nowrap}
+.progress{flex:1;height:6px;background:var(--surface-3);border-radius:999px;overflow:hidden}
+.progress>i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .25s}
+.q-score{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.q-topic{font-size:12px;color:var(--ink-3);margin-bottom:6px}
+.q-text{font-size:19px;line-height:1.45;font-weight:600;letter-spacing:-.01em;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;font-size:15px;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.opt .k{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-family:var(--mono);font-size:12px;background:var(--surface-2);color:var(--ink-2)}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.correct .k{background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+.explain{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--surface-2);font-size:14px;display:none}
+.explain.show{display:block}
+.explain b.ok{color:var(--good)} .explain b.no{color:var(--bad)}
+.q-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.star-btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;font-size:14px;display:inline-flex;gap:7px;align-items:center;color:var(--ink-2)}
+.star-btn.on{background:var(--star-soft);border-color:color-mix(in srgb,var(--star) 45%,transparent);color:var(--star);font-weight:600}
+.star-btn svg{width:16px;height:16px}
+
+.result-hero{display:flex;gap:22px;align-items:center;margin-bottom:22px;flex-wrap:wrap}
+.ring{--p:0;width:110px;height:110px;border-radius:50%;background:conic-gradient(var(--rc) calc(var(--p)*1%),var(--surface-3) 0);display:grid;place-items:center;flex:none}
+.ring>div{width:86px;height:86px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.result-hero h2{margin:0;font-size:24px;letter-spacing:-.02em}
+.result-hero p{margin:4px 0 0;color:var(--ink-2)}
+.review{margin-top:22px}
+.review h3{font-size:14px;margin:0 0 10px;color:var(--ink-2)}
+.rv{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;background:var(--bg)}
+.rv .rq{font-weight:600;margin-bottom:6px;display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.rv .ra{font-size:13.5px}
+.rv .ra .y{color:var(--bad)} .rv .ra .c{color:var(--good)}
+.rv .re{font-size:13px;color:var(--ink-3);margin-top:4px}
+.mini-star{border:0;background:transparent;color:var(--ink-3);padding:2px;flex:none}
+.mini-star.on{color:var(--star)}
+.mini-star svg{width:18px;height:18px}
+.empty{text-align:center;color:var(--ink-3);padding:50px 10px}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+
+footer{text-align:center;color:var(--ink-3);font-size:12.5px;margin-top:40px}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .win-body{grid-template-columns:1fr}
+  .win-side{display:none}
+  .side-select{display:block;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+  .side-select select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+  .win-main{padding:22px 16px}
+  .q-text{font-size:17px}
+}
+@media (max-width:520px){
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .stat b{font-size:18px}
+  details.unit>summary{padding:14px;gap:12px}
+  .unit-num{width:38px;height:38px;font-size:16px}
+  .unit-title{font-size:16px}
+  .unit-blurb{display:none}
+  .sheet{padding:4px 12px 14px}
+  .t-best{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="brand-dot"></span>CAO · Quiz-2</div>
+    <nav class="jump" id="jump"></nav>
+    <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Units 4–7 cheat sheets, then the quiz.</h1>
+      <p>Follow the roadmap: click a yellow topic for its cheat sheet, or a key idea to jump straight to it. Mark topics done as you go. The Quiz Lab at the bottom has 20 MCQs per subtopic. Retake as often as you like and star questions to revise later.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="stTopics">0</b><span>subtopics</span></div>
+      <div class="stat"><b id="stDone">0</b><span>quizzed</span></div>
+      <div class="stat"><b id="stSaved">0</b><span>saved Qs</span></div>
+    </div>
+  </section>
+
+  <div class="section-label">Cheat sheet roadmap</div>
+  <div class="rm-head">
+    <div class="rm-legend">
+      <span><i class="lg-node"></i>Topic: opens its cheat sheet</span>
+      <span><i class="lg-sub"></i>Key idea: jumps to that part</span>
+      <span><i class="lg-done"></i>Marked done</span>
+    </div>
+    <div class="rm-prog"><div class="bar"><i id="rmBar"></i></div><span id="rmProg">0 / 32 done</span></div>
+  </div>
+  <div id="units"></div>
+
+  <div class="section-label" id="quiz-label">Quiz Lab</div>
+  <section class="window" id="quiz">
+    <div class="win-bar">
+      <div class="lights"><i></i><i></i><i></i></div>
+      <div class="win-title" id="winTitle">Quiz Lab</div>
+      <div style="width:50px"></div>
+    </div>
+    <div class="side-select"><select id="sideSelect" aria-label="Choose quiz"></select></div>
+    <div class="win-body">
+      <aside class="win-side" id="side"></aside>
+      <div class="win-main" id="main"></div>
+    </div>
+  </section>
+
+  <footer>Saved questions and best scores are kept in this browser.</footer>
+</main>
+
+<div class="dr-back" id="drBack"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle" aria-hidden="true">
+  <div class="dr-head">
+    <div class="dr-top">
+      <span class="t-id" id="drId"></span>
+      <span class="dr-unit" id="drUnit"></span>
+      <button class="icon-btn" id="drClose" aria-label="Close cheat sheet"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <h2 id="drTitle"></h2>
+    <div class="row dr-actions">
+      <button class="btn" id="drDone"></button>
+      <button class="btn primary" id="drQuiz">Quiz (20 Qs) →</button>
+      <span class="t-best" id="drBest"></span>
+    </div>
+  </div>
+  <div class="sheet dr-body" id="drBody"></div>
+  <div class="dr-foot">
+    <button class="btn ghost" id="drPrev"></button>
+    <button class="btn ghost" id="drNext"></button>
+  </div>
+</aside>
+
+<script src="data/u4.js"></script>
+<script src="data/u5.js"></script>
+<script src="data/u6.js"></script>
+<script src="data/u7.js"></script>
+<script>
+(function(){
+"use strict";
+const UNITS = CAO.units;
+const UCOLOR = {u4:"var(--u4)",u5:"var(--u5)",u6:"var(--u6)",u7:"var(--u7)"};
+const LETTERS = ["A","B","C","D"];
+const STAR = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
+const STAR_O = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
+
+/* ---------- storage (safe) ---------- */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let saved = new Set(store.get("caoq2.saved", []));
+let best  = store.get("caoq2.best", {});
+const persistSaved = () => { store.set("caoq2.saved", [...saved]); refreshStats(); };
+
+/* ---------- index all questions ---------- */
+const TOPICS = {};   // id -> topic (with unit ref)
+const QBANK = {};    // qid -> {qid, topicId, q, correct, wrong, expl}
+UNITS.forEach(u => u.topics.forEach(t => {
+  t.unit = u; TOPICS[t.id] = t;
+  t.q.forEach((row, i) => {
+    const qid = t.id + "-" + (i+1);
+    QBANK[qid] = { qid, topicId:t.id, q:row[0], correct:row[1], wrong:row[2], expl:row[3] };
+  });
+}));
+// prune saved ids that no longer exist
+saved = new Set([...saved].filter(id => QBANK[id]));
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+
+/* ---------- theme ---------- */
+const root = document.documentElement;
+const savedTheme = store.get("caoq2.theme", null);
+if(savedTheme) root.setAttribute("data-theme", savedTheme);
+document.getElementById("themeBtn").onclick = () => {
+  const cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const nx = cur === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", nx); store.set("caoq2.theme", nx);
+};
+
+/* ---------- cheat-sheet roadmap ---------- */
+const unitsEl = document.getElementById("units");
+const jump = document.getElementById("jump");
+const ORDER = UNITS.flatMap(u => u.topics.map(t => t.id));
+let done = new Set(store.get("caoq2.done", []).filter(id => TOPICS[id]));
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function bestLabel(key){
+  const b = best[key];
+  return b == null ? "not taken" : "best " + b + "%";
+}
+// key ideas per topic: section headings first, then short bold terms from prose
+function keyIdeas(t){
+  const tpl = document.createElement("template"); tpl.innerHTML = t.sheet;
+  const out = [], seen = new Set();
+  const add = (kind, idx, text) => {
+    text = text.replace(/\s+/g, " ").trim();
+    text = text.charAt(0).toUpperCase() + text.slice(1);
+    const k = text.toLowerCase();
+    if(!text || seen.has(k) || out.length >= 6) return;
+    seen.add(k); out.push({kind, idx, text});
+  };
+  tpl.content.querySelectorAll("h4").forEach((h, i) => add("h", i, h.textContent.length > 34 ? h.textContent.split(/[:(]/)[0] : h.textContent));
+  tpl.content.querySelectorAll("b").forEach((b, i) => {
+    const s = b.textContent.trim();
+    if(out.length < 5 && s.length >= 3 && s.length <= 26 && !/^[\d\s.,%=+\-×*/]+$/.test(s) && !b.closest(".formula,table,.tip")) add("b", i, s);
+  });
+  return out;
+}
+function renderUnits(){
+  unitsEl.innerHTML = UNITS.map(u => `
+    <section class="rm-unit" id="${u.id}" style="--uc:${UCOLOR[u.id]}">
+      <svg class="rm-svg" aria-hidden="true"></svg>
+      <h2 class="rm-title" data-spine>Unit ${u.num} · ${esc(u.title)}<small>${esc(u.blurb)}</small></h2>
+      ${u.topics.map((t, ti) => {
+        const ideas = keyIdeas(t).map(k => `<button class="rm-sub" data-open="${t.id}" data-kind="${k.kind}" data-idx="${k.idx}">${esc(k.text)}</button>`);
+        const half = Math.ceil(ideas.length / 2);
+        const left = ti % 2 ? ideas.slice(half) : ideas.slice(0, half);
+        const right = ti % 2 ? ideas.slice(0, half) : ideas.slice(half);
+        return `
+      <div class="rm-row ${done.has(t.id) ? "done" : ""}" data-row="${t.id}">
+        <div class="rm-col l">${left.join("")}</div>
+        <button class="rm-node" data-open="${t.id}" data-spine>
+          <span class="rm-check">${CHECK}</span>
+          <span class="nid">${t.id}</span>${esc(t.title)}
+          <span class="rm-badge ${best[t.id] >= 80 ? "good" : ""}" data-badge="${t.id}">${best[t.id] != null ? best[t.id] + "%" : ""}</span>
+        </button>
+        <div class="rm-col r">${right.join("")}</div>
+      </div>`;
+      }).join("")}
+      <button class="rm-end" data-unitquiz="${u.id}" data-spine>Unit ${u.num} mixed quiz (20) →</button>
+    </section>`).join("");
+  jump.innerHTML = UNITS.map(u => `<a href="#${u.id}">Unit ${u.num}</a>`).join("") + `<a href="#quiz" class="quiz-link">Quiz Lab</a>`;
+  refreshProgress();
+  requestAnimationFrame(drawRoadmap);
+}
+
+/* connectors: solid spine through topics, dotted curves to key ideas */
+function drawRoadmap(){
+  const wide = matchMedia("(min-width:761px)").matches;
+  document.querySelectorAll(".rm-unit").forEach(sec => {
+    const svg = sec.querySelector(".rm-svg");
+    const R = sec.getBoundingClientRect();
+    const rel = el => { const r = el.getBoundingClientRect(); return { l:r.left-R.left, r:r.right-R.left, t:r.top-R.top, b:r.bottom-R.top, cx:(r.left+r.right)/2-R.left, cy:(r.top+r.bottom)/2-R.top }; };
+    const sp = [...sec.querySelectorAll("[data-spine]")].map(rel);
+    let h = "";
+    if(sp.length > 1){ const x = sp[0].cx; h += `<path class="spine" d="M${x} ${sp[0].b} V${sp[sp.length-1].t}"/>`; }
+    if(wide){
+      sec.querySelectorAll(".rm-row").forEach(row => {
+        const n = rel(row.querySelector(".rm-node"));
+        row.querySelectorAll(".rm-col.l .rm-sub").forEach(c => { const a = rel(c), m = (a.r + n.l) / 2; h += `<path class="twig" d="M${a.r+3} ${a.cy} C${m} ${a.cy} ${m} ${n.cy} ${n.l-3} ${n.cy}"/>`; });
+        row.querySelectorAll(".rm-col.r .rm-sub").forEach(c => { const a = rel(c), m = (a.l + n.r) / 2; h += `<path class="twig" d="M${n.r+3} ${n.cy} C${m} ${n.cy} ${m} ${a.cy} ${a.l-3} ${a.cy}"/>`; });
+      });
+    }
+    svg.innerHTML = h;
+  });
+}
+let drawQueued = false;
+const queueDraw = () => { if(drawQueued) return; drawQueued = true; requestAnimationFrame(() => { drawQueued = false; drawRoadmap(); }); };
+new ResizeObserver(queueDraw).observe(unitsEl);
+if(document.fonts) document.fonts.ready.then(queueDraw);
+
+function refreshProgress(){
+  const n = ORDER.length, d = ORDER.filter(id => done.has(id)).length;
+  document.getElementById("rmProg").textContent = d + " / " + n + " done";
+  document.getElementById("rmBar").style.width = (100 * d / n) + "%";
+}
+
+/* ---------- drawer ---------- */
+const drawer = document.getElementById("drawer"), drBack = document.getElementById("drBack");
+const drBody = document.getElementById("drBody");
+let drTopic = null, lastFocus = null;
+function openSheet(id, kind, idx){
+  const t = TOPICS[id]; drTopic = id;
+  if(!drawer.classList.contains("open")) lastFocus = document.activeElement;
+  drawer.style.setProperty("--uc", UCOLOR[t.unit.id]);
+  document.getElementById("drId").textContent = t.id;
+  document.getElementById("drUnit").textContent = "Unit " + t.unit.num + " · " + t.unit.title;
+  document.getElementById("drTitle").textContent = t.title;
+  drBody.innerHTML = t.sheet;
+  drBody.scrollTop = 0;
+  syncDrawer();
+  const i = ORDER.indexOf(id), pv = ORDER[i-1], nx = ORDER[i+1];
+  const prev = document.getElementById("drPrev"), next = document.getElementById("drNext");
+  prev.style.visibility = pv ? "visible" : "hidden"; next.style.visibility = nx ? "visible" : "hidden";
+  if(pv){ prev.innerHTML = `← <span>${pv} ${esc(TOPICS[pv].title)}</span>`; prev.onclick = () => openSheet(pv); }
+  if(nx){ next.innerHTML = `<span>${nx} ${esc(TOPICS[nx].title)}</span> →`; next.onclick = () => openSheet(nx); }
+  drawer.classList.add("open"); drBack.classList.add("open"); drawer.setAttribute("aria-hidden", "false");
+  document.body.classList.add("lock");
+  if(kind){
+    const el = drBody.querySelectorAll(kind === "h" ? "h4" : "b")[+idx];
+    if(el){
+      const blk = kind === "h" ? el : (el.closest("li,p,tr,div") || el);
+      setTimeout(() => { drBody.scrollTop = blk.offsetTop - 12; blk.classList.remove("flash"); void blk.offsetWidth; blk.classList.add("flash"); }, 60);
+    }
+  }
+  setTimeout(() => document.getElementById("drClose").focus({preventScroll:true}), 30);
+}
+function syncDrawer(){
+  if(!drTopic) return;
+  const isDone = done.has(drTopic), b = document.getElementById("drDone");
+  b.classList.toggle("is-done", isDone);
+  b.innerHTML = isDone ? CHECK.replace("<svg", '<svg width="14" height="14"') + " Done" : "Mark as done";
+  const be = document.getElementById("drBest");
+  be.textContent = bestLabel(drTopic); be.classList.toggle("good", best[drTopic] >= 80);
+}
+function closeSheet(){
+  drawer.classList.remove("open"); drBack.classList.remove("open"); drawer.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("lock");
+  if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+}
+document.getElementById("drClose").onclick = closeSheet;
+drBack.onclick = closeSheet;
+document.getElementById("drDone").onclick = () => {
+  done.has(drTopic) ? done.delete(drTopic) : done.add(drTopic);
+  store.set("caoq2.done", [...done]);
+  document.querySelector(`[data-row="${drTopic}"]`).classList.toggle("done", done.has(drTopic));
+  syncDrawer(); refreshProgress();
+};
+document.getElementById("drQuiz").onclick = () => {
+  const id = drTopic; closeSheet(); selectKey("t:" + id);
+  document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
+};
+document.addEventListener("keydown", e => {
+  if(!drawer.classList.contains("open")) return;
+  e.stopImmediatePropagation();
+  if(e.key === "Escape"){ e.preventDefault(); closeSheet(); }
+  else if(e.key === "ArrowRight"){ const nx = ORDER[ORDER.indexOf(drTopic)+1]; if(nx) openSheet(nx); }
+  else if(e.key === "ArrowLeft"){ const pv = ORDER[ORDER.indexOf(drTopic)-1]; if(pv) openSheet(pv); }
+}, true);
+
+renderUnits();
+unitsEl.addEventListener("click", e => {
+  const o = e.target.closest("[data-open]");
+  if(o){ openSheet(o.dataset.open, o.dataset.kind, o.dataset.idx); return; }
+  const uq = e.target.closest("[data-unitquiz]");
+  if(uq){ selectKey("u:" + uq.dataset.unitquiz); document.getElementById("quiz").scrollIntoView({behavior:"smooth"}); }
+});
+
+
+function refreshBestLabels(){
+  document.querySelectorAll("[data-best]").forEach(el => {
+    const id = el.dataset.best; el.textContent = bestLabel(id); el.classList.toggle("good", best[id] >= 80);
+  });
+  document.querySelectorAll("[data-badge]").forEach(el => {
+    const id = el.dataset.badge; el.textContent = best[id] != null ? best[id] + "%" : ""; el.classList.toggle("good", best[id] >= 80);
+  });
+  syncDrawer();
+}
+function refreshStats(){
+  document.getElementById("stTopics").textContent = Object.keys(TOPICS).length;
+  document.getElementById("stDone").textContent = Object.keys(TOPICS).filter(id => best[id] != null).length;
+  document.getElementById("stSaved").textContent = saved.size;
+  const sb = document.getElementById("savedBadge"); if(sb) sb.textContent = saved.size;
+}
+
+/* ---------- quiz window: sidebar ---------- */
+const side = document.getElementById("side");
+const sideSelect = document.getElementById("sideSelect");
+const main = document.getElementById("main");
+const winTitle = document.getElementById("winTitle");
+let currentKey = null;
+
+function keyInfo(key){
+  const [kind, id] = key.split(":");
+  if(kind === "t"){ const t = TOPICS[id]; return { kind, id, title: t.id + " · " + t.title, unit: t.unit, count: t.q.length }; }
+  if(kind === "u"){ const u = UNITS.find(x => x.id === id); return { kind, id, title: "Unit " + u.num + " mixed quiz", unit: u, count: 20 }; }
+  if(kind === "all") return { kind, id, title: "Full syllabus mixed quiz", count: 30 };
+  if(kind === "saved") return { kind, id, title: "Saved questions", count: saved.size };
+}
+function renderSide(){
+  let h = `<div class="side-group">
+    <button class="side-item special" data-key="saved:"><span class="nm">★ Saved questions</span><span class="badge" id="savedBadge">${saved.size}</span></button>
+    <button class="side-item special" data-key="all:"><span class="nm">Full syllabus mix (30)</span><span class="sc ${best["all"]>=80?"good":""}">${best["all"]!=null?best["all"]+"%":""}</span></button>
+  </div>`;
+  UNITS.forEach(u => {
+    h += `<div class="side-group" style="--uc:${UCOLOR[u.id]}">
+      <div class="side-h"><span>Unit ${u.num} · ${esc(u.title)}</span></div>
+      <button class="side-item special" data-key="u:${u.id}"><span class="nm">Unit ${u.num} mix (20 random)</span><span class="sc ${best[u.id]>=80?"good":""}">${best[u.id]!=null?best[u.id]+"%":""}</span></button>
+      ${u.topics.map(t => `<button class="side-item" data-key="t:${t.id}"><span class="t-id">${t.id}</span><span class="nm">${esc(t.title)}</span><span class="sc ${best[t.id]>=80?"good":""}">${best[t.id]!=null?best[t.id]+"%":""}</span></button>`).join("")}
+    </div>`;
+  });
+  side.innerHTML = h;
+  let o = `<option value="saved:">★ Saved questions (${saved.size})</option><option value="all:">Full syllabus mix (30)</option>`;
+  UNITS.forEach(u => {
+    o += `<optgroup label="Unit ${u.num} · ${esc(u.title)}"><option value="u:${u.id}">Unit ${u.num} mix (20 random)</option>`;
+    u.topics.forEach(t => o += `<option value="t:${t.id}">${t.id} · ${esc(t.title)}</option>`);
+    o += `</optgroup>`;
+  });
+  sideSelect.innerHTML = o;
+  markActive();
+}
+function markActive(){
+  side.querySelectorAll(".side-item").forEach(b => b.classList.toggle("active", b.dataset.key === currentKey));
+  if(currentKey) sideSelect.value = currentKey;
+}
+side.addEventListener("click", e => { const b = e.target.closest("[data-key]"); if(b) selectKey(b.dataset.key); });
+sideSelect.addEventListener("change", () => selectKey(sideSelect.value));
+
+/* ---------- quiz state ---------- */
+let quiz = null; // {key, items:[{qid, opts, correctIdx}], i, picks:[]}
+
+function makeItem(qid){
+  const Q = QBANK[qid];
+  const opts = shuffle([Q.correct, ...Q.wrong]);
+  return { qid, opts, correctIdx: opts.indexOf(Q.correct), pick: null };
+}
+function poolFor(key, onlyIds){
+  if(onlyIds) return shuffle(onlyIds);
+  const info = keyInfo(key);
+  if(info.kind === "t") return shuffle(Object.keys(QBANK).filter(id => QBANK[id].topicId === info.id));
+  if(info.kind === "u") return shuffle(Object.keys(QBANK).filter(id => TOPICS[QBANK[id].topicId].unit.id === info.id)).slice(0, 20);
+  if(info.kind === "all") return shuffle(Object.keys(QBANK)).slice(0, 30);
+  if(info.kind === "saved") return shuffle([...saved]);
+  return [];
+}
+
+function selectKey(key){
+  currentKey = key; quiz = null; markActive();
+  const info = keyInfo(key);
+  winTitle.textContent = info.title;
+  if(info.kind === "saved") return renderSaved();
+  renderStart(info);
+}
+
+function renderStart(info){
+  const b = best[info.id || info.kind];
+  const topic = info.kind === "t" ? TOPICS[info.id] : null;
+  const savedHere = topic ? topic.q.filter((_, i) => saved.has(topic.id + "-" + (i+1))).length : null;
+  main.innerHTML = `
+    <div class="qs-start">
+      <h2>${esc(info.title)}</h2>
+      <p class="sub">${info.kind === "t" ? "Unit " + topic.unit.num + " · " + esc(topic.unit.title) : info.kind === "u" ? "20 random questions from every subtopic in this unit" : "30 random questions from all four units"}</p>
+      <div class="meta-row">
+        <div class="meta"><b>${info.count}</b><span>questions</span></div>
+        <div class="meta"><b>${b != null ? b + "%" : "—"}</b><span>best score</span></div>
+        ${savedHere != null ? `<div class="meta"><b>${savedHere}</b><span>saved here</span></div>` : ""}
+      </div>
+      <div class="row">
+        <button class="btn primary" id="startBtn">Start quiz</button>
+        ${topic ? `<button class="btn ghost" id="sheetBtn">Open cheat sheet</button>` : ""}
+      </div>
+      <p class="hint">Keys: <span class="kbd">1</span>–<span class="kbd">4</span> or <span class="kbd">A</span>–<span class="kbd">D</span> to answer · <span class="kbd">Enter</span> next · <span class="kbd">S</span> save question. Options are shuffled every attempt.</p>
+    </div>`;
+  document.getElementById("startBtn").onclick = () => startQuiz(currentKey);
+  const sb = document.getElementById("sheetBtn");
+  if(sb) sb.onclick = () => openSheet(topic.id);
+}
+function startQuiz(key, onlyIds){
+  const ids = poolFor(key, onlyIds);
+  if(!ids.length){ return; }
+  quiz = { key, items: ids.map(makeItem), i: 0, retakeOf: onlyIds ? "wrong" : null };
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const it = quiz.items[quiz.i], Q = QBANK[it.qid], n = quiz.items.length;
+  const correctSoFar = quiz.items.filter(x => x.pick != null && x.pick === x.correctIdx).length;
+  const answered = it.pick != null;
+  const multi = keyInfo(quiz.key).kind !== "t";
+  main.innerHTML = `
+    <div class="q-head">
+      <span class="q-count">${quiz.i+1} / ${n}</span>
+      <div class="progress"><i style="width:${(quiz.i + (answered?1:0)) / n * 100}%"></i></div>
+      <span class="q-score">${correctSoFar} correct</span>
+    </div>
+    ${multi ? `<div class="q-topic"><span class="t-id" style="--uc:${UCOLOR[TOPICS[Q.topicId].unit.id]}">${Q.topicId}</span> ${esc(TOPICS[Q.topicId].title)}</div>` : ""}
+    <p class="q-text">${esc(Q.q)}</p>
+    <div class="opts">
+      ${it.opts.map((o, k) => {
+        let cls = "";
+        if(answered){ if(k === it.correctIdx) cls = "correct"; else if(k === it.pick) cls = "wrong"; else cls = "dim"; }
+        return `<button class="opt ${cls}" data-k="${k}" ${answered?"disabled":""}><span class="k">${LETTERS[k]}</span><span>${esc(o)}</span></button>`;
+      }).join("")}
+    </div>
+    <div class="explain ${answered?"show":""}">
+      ${answered ? (it.pick === it.correctIdx ? `<b class="ok">Correct.</b> ` : `<b class="no">Not quite.</b> Answer: <b>${esc(it.opts[it.correctIdx])}</b>. `) + esc(Q.expl) : ""}
+    </div>
+    <div class="q-foot">
+      <button class="star-btn ${saved.has(it.qid)?"on":""}" id="starBtn">${saved.has(it.qid)?STAR:STAR_O}<span>${saved.has(it.qid)?"Saved":"Save question"}</span></button>
+      <div class="row">
+        <button class="btn ghost" id="quitBtn">Quit</button>
+        <button class="btn primary" id="nextBtn" ${answered?"":"disabled"}>${quiz.i === n-1 ? "See results" : "Next →"}</button>
+      </div>
+    </div>`;
+  main.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(+b.dataset.k));
+  document.getElementById("starBtn").onclick = () => { toggleSave(it.qid); renderQuestion(); };
+  document.getElementById("nextBtn").onclick = next;
+  document.getElementById("quitBtn").onclick = () => selectKey(quiz.key);
+}
+function answer(k){
+  const it = quiz.items[quiz.i]; if(it.pick != null) return;
+  it.pick = k; renderQuestion();
+}
+function next(){
+  if(quiz.items[quiz.i].pick == null) return;
+  if(quiz.i < quiz.items.length - 1){ quiz.i++; renderQuestion(); }
+  else renderResults();
+}
+function toggleSave(qid){
+  saved.has(qid) ? saved.delete(qid) : saved.add(qid);
+  persistSaved();
+}
+
+function renderResults(){
+  const n = quiz.items.length;
+  const right = quiz.items.filter(x => x.pick === x.correctIdx).length;
+  const pct = Math.round(right / n * 100);
+  const info = keyInfo(quiz.key);
+  const bkey = info.kind === "t" || info.kind === "u" ? info.id : info.kind;
+  let newBest = false;
+  if(!quiz.retakeOf && info.kind !== "saved" && (best[bkey] == null || pct > best[bkey])){ best[bkey] = pct; store.set("caoq2.best", best); newBest = true; }
+  refreshBestLabels(); refreshStats(); renderSide();
+  const wrong = quiz.items.filter(x => x.pick !== x.correctIdx);
+  const rc = pct >= 80 ? "var(--good)" : pct >= 50 ? "var(--star)" : "var(--bad)";
+  const msg = pct === 100 ? "Perfect score!" : pct >= 80 ? "Strong. You know this topic." : pct >= 50 ? "Getting there. Review the misses below." : "Re-read the cheat sheet, then retake.";
+  main.innerHTML = `
+    <div class="result-hero">
+      <div class="ring" style="--p:${pct};--rc:${rc}"><div>${pct}%</div></div>
+      <div>
+        <h2>${right} / ${n} correct</h2>
+        <p>${msg}${newBest ? " New best score." : ""}</p>
+        <div class="row" style="margin-top:12px">
+          <button class="btn primary" id="retakeBtn">Retake (reshuffled)</button>
+          ${wrong.length ? `<button class="btn" id="retakeWrongBtn">Retake ${wrong.length} missed</button>` : ""}
+          ${info.kind === "t" ? `<button class="btn ghost" id="sheetBtn2">Cheat sheet</button>` : ""}
+        </div>
+      </div>
+    </div>
+    <div class="review">
+      <div class="tabs">
+        <button class="chip-btn" data-f="wrong">Missed (${wrong.length})</button>
+        <button class="chip-btn" data-f="all">All (${n})</button>
+      </div>
+      <div id="rvList"></div>
+    </div>`;
+  document.getElementById("retakeBtn").onclick = () => startQuiz(quiz.key, quiz.retakeOf ? quiz.items.map(x => x.qid) : null);
+  const rw = document.getElementById("retakeWrongBtn");
+  if(rw) rw.onclick = () => startQuiz(quiz.key, wrong.map(x => x.qid));
+  const sb = document.getElementById("sheetBtn2"); if(sb) sb.onclick = () => openSheet(info.id);
+  let filter = wrong.length ? "wrong" : "all";
+  const drawList = () => {
+    main.querySelectorAll("[data-f]").forEach(b => { b.style.borderColor = b.dataset.f === filter ? "var(--accent)" : ""; b.style.color = b.dataset.f === filter ? "var(--ink)" : ""; });
+    const list = filter === "wrong" ? wrong : quiz.items;
+    document.getElementById("rvList").innerHTML = list.length ? list.map(it => reviewCard(it.qid, it.opts[it.pick], it.pick === it.correctIdx)).join("") : `<div class="empty"><b>No misses</b>Nothing to review here.</div>`;
+  };
+  main.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; drawList(); });
+  drawList();
+}
+function reviewCard(qid, yourAns, ok){
+  const Q = QBANK[qid];
+  return `<div class="rv">
+    <div class="rq"><span><span class="t-id" style="--uc:${UCOLOR[TOPICS[Q.topicId].unit.id]}">${Q.topicId}</span> ${esc(Q.q)}</span>
+      <button class="mini-star ${saved.has(qid)?"on":""}" data-save="${qid}" title="${saved.has(qid)?"Remove from saved":"Save"}">${saved.has(qid)?STAR:STAR_O}</button></div>
+    <div class="ra">${yourAns != null && !ok ? `<span class="y">Your answer: ${esc(yourAns)}</span><br>` : ""}<span class="c">Answer: ${esc(Q.correct)}</span></div>
+    <div class="re">${esc(Q.expl)}</div>
+  </div>`;
+}
+main.addEventListener("click", e => {
+  const b = e.target.closest("[data-save]"); if(!b) return;
+  const qid = b.dataset.save; toggleSave(qid);
+  const on = saved.has(qid); b.classList.toggle("on", on); b.innerHTML = on ? STAR : STAR_O;
+  const sb = document.getElementById("savedBadge"); if(sb) sb.textContent = saved.size;
+  if(currentKey === "saved:" && !quiz) renderSaved();
+});
+
+function renderSaved(){
+  const ids = [...saved];
+  winTitle.textContent = "Saved questions";
+  if(!ids.length){
+    main.innerHTML = `<div class="empty"><b>No saved questions yet</b>During a quiz, press <span class="kbd">S</span> or the star to save a question here.</div>`;
+    return;
+  }
+  ids.sort((a,b) => a.localeCompare(b, undefined, {numeric:true}));
+  main.innerHTML = `
+    <div class="qs-start">
+      <h2>Saved questions</h2>
+      <p class="sub">${ids.length} question${ids.length>1?"s":""} you starred. Quiz yourself on them or review the answers below.</p>
+      <div class="row"><button class="btn primary" id="startSaved">Quiz saved (${ids.length})</button><button class="btn ghost" id="clearSaved">Clear all</button></div>
+    </div>
+    <div class="review">${ids.map(id => reviewCard(id, null, true)).join("")}</div>`;
+  document.getElementById("startSaved").onclick = () => startQuiz("saved:");
+  document.getElementById("clearSaved").onclick = () => { if(confirm("Remove all saved questions?")){ saved.clear(); persistSaved(); renderSide(); renderSaved(); } };
+}
+
+/* ---------- keyboard ---------- */
+document.addEventListener("keydown", e => {
+  if(!quiz || e.target.matches("input,select,textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+  const r = document.getElementById("quiz").getBoundingClientRect();
+  if(r.bottom < 0 || r.top > innerHeight) return; // quiz not visible
+  const it = quiz.items[quiz.i]; if(!it || !document.getElementById("nextBtn")) return;
+  const k = e.key.toLowerCase();
+  const map = {"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3};
+  if(k in map && it.pick == null){ e.preventDefault(); answer(map[k]); }
+  else if(k === "enter" && it.pick != null){ e.preventDefault(); next(); }
+  else if(k === "s"){ e.preventDefault(); toggleSave(it.qid); renderQuestion(); }
+});
+
+/* ---------- init ---------- */
+renderSide(); refreshStats();
+selectKey("t:" + UNITS[0].topics[0].id);
+})();
+</script>
+</body>
+</html>
